@@ -17,7 +17,7 @@ BRIEF (requête, intention, outil HOMI lié, URL) → SERP si accès → plan �
 ## Règles permanentes (issues d'erreurs passées)
 - Aucun outil, fonction d'Aura, prix ou chiffre non présent dans le code ou la config (les générateurs échouent sur un id inconnu).
 - Santé : sources officielles (HAS, ameli, Santé publique France, ANSES, OMS) ; jamais de dose, diagnostic, posologie ; contenu santé non relu = non publié.
-- Pas de lien App Store tant que l'app n'est pas publiée ; tarifs = grille configurée dans `src/lib/premium/plans.ts`.
+- App publiée sur l'App Store le 28/11/2026 : lien officiel https://apps.apple.com/fr/app/homi-foyer-famille/id6834794892 (id 6834794892) ; tarifs = grille configurée dans `src/lib/premium/plans.ts`, le prix facturé reste celui de l'App Store.
 - Nom de l'éditeur seulement dans les pages légales. Site au vouvoiement (l'app tutoie).
 - Pages web : fond blanc, pas de cartes répétées sans info propre, cibles ≥ 44 px, `min-width:0` sur les grilles, guillemets insécables, mouvement en CSS et désactivé si réduction demandée.
 - Outils gratuits : calcul local, rien envoyé, stockage local seulement pour les coches.

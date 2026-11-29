@@ -54,7 +54,7 @@ with sync_playwright() as p:
     check('aucune erreur JavaScript', not errs, '; '.join(errs[:3]))
     b.close()
 llms = urllib.request.urlopen(B + '/llms.txt').read().decode()
-check('llms.txt : description factuelle + outils', llms.startswith('# HOMI') and 'pas encore sur l\'App Store' in llms and llms.count('\n- ') > 100)
+check('llms.txt : description factuelle + outils', llms.startswith('# HOMI') and 'apps.apple.com/fr/app/homi-foyer-famille/id6834794892' in llms and llms.count('\n- ') > 100)
 sm = urllib.request.urlopen(B + '/sitemap.xml').read().decode()
 check('sitemap : contact, fonctionnalités, ambassadeurs', all(u in sm for u in ['/contact<', '/fonctionnalites<', '/ambassadeurs<']))
 print(f'{sum(RES)}/{len(RES)}'); sys.exit(0 if all(RES) else 1)

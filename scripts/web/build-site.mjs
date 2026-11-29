@@ -173,7 +173,7 @@ for (const n of ['projet-bebe', 'grossesse', 'bebe', 'enfants', 'famille', 'foye
 > enfance, et organisation familiale partagée entre parents (relais, tâches, agenda, charge mentale).
 > Application française. Contact : homixyz@gmail.com. Instagram : @homi_famille.
 > HOMI n'est pas un dispositif médical et ne remplace pas un professionnel de santé ; Aura, l'assistante intégrée, ne pose
-> pas de diagnostic et ne calcule aucune dose de médicament. Disponible dans le navigateur ; pas encore sur l'App Store.
+> pas de diagnostic et ne calcule aucune dose de médicament. Disponible sur l'App Store (iPhone) depuis le 28/11/2026 : https://apps.apple.com/fr/app/homi-foyer-famille/id6834794892 ; aussi dans le navigateur.
 
 ## Pages
 - [Présentation](${siteUrl}/): ce qu'est HOMI et à qui il s'adresse
@@ -244,7 +244,7 @@ const hubPaths = [];
     const content = `<section class="chapter" aria-labelledby="t-u"><div class="wrap aura-hero"><div>`
       + `<nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <a href="/fonctionnalites">Fonctionnalités</a> <span aria-hidden="true">›</span> <span>${esc(u.name)}</span></nav>`
       + `<h1 id="t-u" class="display">${esc(u.kw)}</h1><p class="lead u-problem">${esc(u.problem)}</p><p class="u-answer">${esc(u.answer)}</p>`
-      + `<div class="cta-row"><a class="btn btn-primary btn-lg" href="/telecharger">Télécharger HOMI</a><a class="btn btn-secondary btn-lg" href="/tarifs">Voir les tarifs</a></div></div>`
+      + `<div class="cta-row"><a class="btn btn-primary btn-lg" href="https://apps.apple.com/fr/app/homi-foyer-famille/id6834794892" rel="noopener">Télécharger dans l’App Store</a><a class="btn btn-secondary btn-lg" href="/tarifs">Voir les tarifs</a></div></div>`
       + `<img class="aura-shot" src="/site/screens/${u.shot}.webp" alt="Écran réel de l’application HOMI (famille fictive)" width="390" height="810" loading="eager" decoding="async"></div></section>`
       + `<section class="chapter tight" aria-labelledby="t-tools"><div class="wrap narrow"><h2 id="t-tools" class="h2">Les outils HOMI pour ${esc(u.name.toLowerCase())}</h2><ul class="u-tools">${tools.map((t) => `<li><strong>${esc(t.label)}</strong><span>${esc(t.sub)}</span></li>`).join('')}</ul>`
       + `<p class="fine">Les outils sont décrits tels qu’ils apparaissent dans l’application. HOMI ne remplace pas un professionnel de santé.</p></div></section>`
