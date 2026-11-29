@@ -143,3 +143,4 @@ Règles : AGENTS.md. Détail : `docs/AUDIT_LANCEMENT_2026-11-23.md`, tutos : `do
 - 2026-11-29 · App publiée sur l'App Store (vérifié via l'API publique iTunes : « HOMI : foyer & famille », v1.0, sortie 28/11, gratuite) : lien officiel sur le menu, l'accueil, /telecharger (réécrite), /tarifs, pages univers, llms.txt, JSON-LD MobileApplication, bandeau Safari (apple-itunes-app) ; mentions « bientôt » retirées ; e2e 20/20.
 - 29/11/2026 : captures d'examen App Store (abonnements, packs de crédits) générées depuis la version web en démo, 1290 × 2796, dans docs/app-store/captures-review/.
 - 29/11/2026 : version 1.0.1 (ordre de la propriétaire) : build iOS de production lancé sur EAS avec envoi automatique vers App Store Connect, pour joindre les 4 abonnements et les 3 packs à l'examen.
+- 29/11/2026 : build iOS 18 (1.0.1) terminé et envoyé ; la propriétaire a soumis la 1.0.1 à l'examen Apple avec les achats intégrés (6 éléments annoncés par Apple, liste à vérifier).
