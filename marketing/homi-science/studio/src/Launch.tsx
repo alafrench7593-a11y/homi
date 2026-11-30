@@ -70,7 +70,7 @@ const Download: React.FC<{ t: number; at: number }> = ({ t, at }) => {
       </div>
       <div style={{ fontFamily: FONT }}>
         <div style={{ fontWeight: 800, fontSize: 56, color: INK }}>HOMI</div>
-        <div style={{ fontWeight: 500, fontSize: 28, color: MUTED, marginBottom: 14 }}>Vie de famille</div>
+        <div style={{ fontWeight: 500, fontSize: 28, color: MUTED, marginBottom: 14 }}>Disponible sur iPhone</div>
         <div style={{ display: 'inline-block', background: done ? '#0A84FF' : 'rgba(10,132,255,0.12)', color: done ? '#fff' : '#0A84FF', fontWeight: 800, fontSize: 30, borderRadius: 999, padding: '10px 34px' }}>{done ? 'OUVRIR' : 'OBTENIR'}</div>
       </div>
     </div>

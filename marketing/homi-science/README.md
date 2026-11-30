@@ -8,6 +8,6 @@ Studio de production des vidéos HOMI : 5 épisodes « HOMI Science » et 3 vid�
 - `PRODUCTION.md` : pipeline complet.
 - `LIVRAISON/` : sous-titres SRT, miniatures et textes de publication.
 
-Les MP4 finaux ne sont pas versionnés : ils sont joints à la release brouillon « HOMI Science S1 + Lancement ».
+Les MP4 finaux sont dans `LIVRAISON/` (épisodes E1 à E5, avec et sans sous-titres) et `LIVRAISON/LANCEMENT/` (vidéos de lancement L1 à L3).
 
 Installation : `cd studio && npm install`, puis `npx remotion studio src/Root.tsx`.
