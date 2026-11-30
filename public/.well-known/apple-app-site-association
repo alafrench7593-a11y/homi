@@ -1,0 +1,22 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "L5HM8RN2QD.app.homi.family"
+        ],
+        "appID": "L5HM8RN2QD.app.homi.family",
+        "paths": [
+          "/r/*"
+        ],
+        "components": [
+          {
+            "/": "/r/*",
+            "comment": "Lien ambassadeur HOMI"
+          }
+        ]
+      }
+    ]
+  }
+}

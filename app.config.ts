@@ -88,6 +88,9 @@ const config: ExpoConfig = {
   ios: {
     supportsTablet: false,
     bundleIdentifier: BRAND.bundleId,
+    // Liens universels (30/11/2026) : homifamille.com/r/<code> ouvre l'app si elle est installée (fichier
+    // public/.well-known/apple-app-site-association). Le domaine nu redirige vers www : www en premier.
+    associatedDomains: ['applinks:www.homifamille.com', 'applinks:homifamille.com'],
     // Icône « verre minéral » (docs/DA_LIQUID_GLASS.md) : claire, sombre et teintée (iOS 18+), 1024 plein cadre,
     // générées par scripts/da/brand-export.cjs depuis src/brand/toolLogo/appIcon.ts (Android garde `icon` ci-dessus)
     icon: { light: './assets/icon-ios-light.png', dark: './assets/icon-ios-dark.png', tinted: './assets/icon-ios-tinted.png' },
