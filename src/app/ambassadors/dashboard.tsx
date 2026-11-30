@@ -60,10 +60,12 @@ export default function AmbassadorDashboard() {
       )}
 
       <View style={GRID}>
-        <Stat label={tr('amb.dash.clicks')} value={formatNumber(s.clicks_30d)} testID="amb-stat-clicks" />
-        <Stat label={tr('amb.dash.signups')} value={formatNumber(s.signups)} />
+        {/* Seuls les abonnements payés et validés par Apple rapportent : en premier ; clics et inscriptions = audience */}
         <Stat label={tr('amb.dash.paying')} value={formatNumber(s.paying)} testID="amb-stat-paying" />
+        <Stat label={tr('amb.dash.clicks')} value={formatNumber(s.clicks_30d)} testID="amb-stat-clicks" />
+        <Stat label={tr('amb.dash.signups')} value={formatNumber(s.signups)} testID="amb-stat-signups" />
       </View>
+      <Text variant="caption" muted testID="amb-dash-rule">{tr('amb.dash.rule', { percent: PROGRAM.percent, months: PROGRAM.months, days: PROGRAM.holdDays })}</Text>
 
       {s.by_currency.map((c) => (
         <View key={c.currency} style={{ gap: spacing.sm }}>
