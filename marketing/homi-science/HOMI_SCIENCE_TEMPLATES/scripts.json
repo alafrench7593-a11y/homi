@@ -1,0 +1,63 @@
+{
+ "E1": {
+  "title": "Pourquoi bébé se réveille après 30 minutes ?",
+  "caption": "Source : Santé publique France, 1000 premiers jours",
+  "lines": {
+   "hook": "Ton bébé se réveille toujours après trente minutes ?",
+   "explain": "Chez le jeune bébé, un cycle de sommeil dure souvent autour de cinquante minutes, et une sieste peut n'en durer qu'un seul. Certains bébés se réveillent entre deux cycles et ont encore besoin d'aide pour se rendormir. D'autres les enchaînent plus facilement. Chaque bébé évolue à son rythme.",
+   "demo": "Dans HOMI, note simplement quand il s'endort et quand il se réveille. En quelques jours, son rythme apparaît.",
+   "outro": "Comprendre son rythme, plutôt que le comparer.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E2": {
+  "title": "Il faisait presque ses nuits…",
+  "caption": "Source : Santé publique France, 1000 premiers jours",
+  "lines": {
+   "hook": "Il faisait presque ses nuits… et maintenant, il se réveille toutes les heures ?",
+   "explain": "Pendant les premiers mois, le sommeil de bébé évolue. Il arrive que les réveils redeviennent plus fréquents pendant un temps. Cela ne signifie pas que tu as fait quelque chose de mal. Son développement, ses besoins alimentaires et son environnement peuvent influencer son sommeil.",
+   "demo": "Dans HOMI, compare ses nuits jour par jour, et retrouve des articles sourcés sur le sommeil de bébé.",
+   "outro": "Son sommeil évolue. Ton organisation peut évoluer aussi.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E3": {
+  "title": "Pourquoi bébé pleure dès qu'on le pose ?",
+  "caption": "Source : Haute Autorité de santé, 2020",
+  "lines": {
+   "hook": "Dans tes bras, il dort. Dans son lit, il pleure. Pourquoi ?",
+   "explain": "Dans tes bras, bébé retrouve ta chaleur, ton odeur et tes mouvements. Le passage dans son lit change son environnement. Certains bébés ont besoin de davantage d'accompagnement pour s'apaiser.",
+   "safe": "Pour dormir en sécurité, couche toujours bébé sur le dos, à plat, sur un matelas ferme, dans une turbulette, et dans un lit sans tour de lit, sans couette ni oreiller.",
+   "demo": "Dans HOMI, note ses réveils, puis cherche des repères dans les articles sourcés.",
+   "outro": "Accompagner bébé, sans culpabiliser.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E4": {
+  "title": "Deux parents, deux nuits différentes",
+  "caption": "Source : Saxbe et al., Ann. Behav. Med., 2016",
+  "lines": {
+   "hook": "Même bébé. Même nuit. Deux niveaux de fatigue complètement différents.",
+   "explain": "Quand une seule personne assure tous les réveils, la fatigue peut rapidement s'accumuler. Organiser des relais adaptés aux besoins de bébé permet de mieux répartir certaines tâches, et de préserver des périodes de repos.",
+   "demo": "Avec le relais de nuit de HOMI, chacun sait qui se lève, et chacun confirme sa nuit.",
+   "outro": "Vous êtes deux parents. Vous méritez tous les deux de vous reposer.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E5": {
+  "title": "Tu changes ses horaires tous les jours ?",
+  "caption": "Source : Mindell et al., revue Sleep, 2009",
+  "lines": {
+   "hook": "Tu modifies les horaires de sommeil de ton bébé tous les jours ?",
+   "explain": "Quand bébé dort mal, on a parfois envie de tout changer en même temps. Pourtant, observer ses habitudes et ses signes de fatigue peut aider à mieux comprendre ses besoins. Une routine calme et régulière peut aussi faciliter le coucher.",
+   "demo": "Dans HOMI, suis ses siestes jour après jour, et regarde ses moyennes sur sept jours avant de changer quoi que ce soit.",
+   "outro": "Observe son rythme. Adapte-toi à lui.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ }
+}

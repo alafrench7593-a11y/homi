@@ -1,0 +1,31 @@
+{
+ "_note": "Casting vocal HOMI. Fournisseur : Sume (modèle sonic-3.6). Moteurs ElevenLabs exclus à la demande du client.",
+ "narration": {
+  "status": "validé 2026-11-28 (prise 4 du test)",
+  "provider": "sume",
+  "model": "sonic-3.6",
+  "voice_id": "80f117a5-5196-4b64-8b4c-efda3d3ab176",
+  "voice_name": "Maëlle B - Care Desk",
+  "language": "fr-FR",
+  "brief": "Douce, pédagogique, posée. Explique sans infantiliser ni culpabiliser."
+ },
+ "maman": {
+  "status": "non casté : la saison 1 utilise uniquement la voix de narration",
+  "rejected": [
+   "Sonic Jade",
+   "MiniMax Calm_Woman"
+  ]
+ },
+ "papa": {
+  "status": "non casté"
+ },
+ "aura": {
+  "status": "validé saison 1",
+  "provider": "sume",
+  "model": "sonic-3.6",
+  "voice_id": "92579402-6868-412e-b845-3efed0be7a9e",
+  "voice_name": "Jade - Steady Companion",
+  "brief": "Calme, posée, reconnaissable. Ne promet jamais d'enregistrer sans validation du parent."
+ },
+ "regles": "Une phrase = un fichier. Générer via Sume generate_audio, model sonic-3.6, voice.id ci-dessus. Mesurer la durée puis lancer studio/build_timeline.py : la vidéo suit la voix."
+}

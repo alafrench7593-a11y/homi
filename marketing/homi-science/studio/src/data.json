@@ -1,0 +1,1371 @@
+{
+ "E1": {
+  "title": "Pourquoi bébé se réveille après 30 minutes ?",
+  "caption": "Source : Santé publique France, 1000 premiers jours",
+  "segments": {
+   "hook": {
+    "start": 0.3,
+    "voice": 2.43,
+    "end": 3.33
+   },
+   "explain": {
+    "start": 3.33,
+    "voice": 14.68,
+    "end": 18.51
+   },
+   "store": {
+    "start": 18.51,
+    "voice": 2.35,
+    "end": 22.11
+   },
+   "demo": {
+    "start": 22.11,
+    "voice": 6.35,
+    "end": 31.41
+   },
+   "aura": {
+    "start": 31.41,
+    "voice": 2.77,
+    "end": 36.81
+   },
+   "outro": {
+    "start": 36.81,
+    "voice": 2.69,
+    "end": 40.0
+   },
+   "signature": {
+    "start": 40.0,
+    "end": 43.2
+   }
+  },
+  "cues": [
+   {
+    "start": 0.3,
+    "end": 1.682,
+    "text": "Ton bébé se réveille toujours"
+   },
+   {
+    "start": 1.682,
+    "end": 2.73,
+    "text": "après trente minutes ?"
+   },
+   {
+    "start": 3.33,
+    "end": 4.323,
+    "text": "Chez le jeune bébé,"
+   },
+   {
+    "start": 4.323,
+    "end": 5.994,
+    "text": "un cycle de sommeil dure souvent"
+   },
+   {
+    "start": 5.994,
+    "end": 7.457,
+    "text": "autour de cinquante minutes,"
+   },
+   {
+    "start": 7.457,
+    "end": 8.972,
+    "text": "et une sieste peut n'en durer"
+   },
+   {
+    "start": 8.972,
+    "end": 9.547,
+    "text": "qu'un seul."
+   },
+   {
+    "start": 9.547,
+    "end": 11.323,
+    "text": "Certains bébés se réveillent entre"
+   },
+   {
+    "start": 11.323,
+    "end": 12.995,
+    "text": "deux cycles et ont encore besoin"
+   },
+   {
+    "start": 12.995,
+    "end": 14.301,
+    "text": "d'aide pour se rendormir."
+   },
+   {
+    "start": 14.301,
+    "end": 15.764,
+    "text": "D'autres les enchaînent plus"
+   },
+   {
+    "start": 15.764,
+    "end": 16.338,
+    "text": "facilement."
+   },
+   {
+    "start": 16.338,
+    "end": 18.01,
+    "text": "Chaque bébé évolue à son rythme."
+   },
+   {
+    "start": 18.51,
+    "end": 20.457,
+    "text": "HOMI est disponible sur l'App"
+   },
+   {
+    "start": 20.457,
+    "end": 20.86,
+    "text": "Store."
+   },
+   {
+    "start": 22.11,
+    "end": 22.715,
+    "text": "Dans HOMI,"
+   },
+   {
+    "start": 22.715,
+    "end": 24.71,
+    "text": "note simplement quand il s'endort"
+   },
+   {
+    "start": 24.71,
+    "end": 26.162,
+    "text": "et quand il se réveille."
+   },
+   {
+    "start": 26.162,
+    "end": 27.25,
+    "text": "En quelques jours,"
+   },
+   {
+    "start": 27.25,
+    "end": 28.46,
+    "text": "son rythme apparaît."
+   },
+   {
+    "start": 31.41,
+    "end": 32.844,
+    "text": "Dis-moi ce que tu veux noter."
+   },
+   {
+    "start": 32.844,
+    "end": 34.18,
+    "text": "Je l'enregistre à ta place."
+   },
+   {
+    "start": 36.81,
+    "end": 38.125,
+    "text": "Comprendre son rythme,"
+   },
+   {
+    "start": 38.125,
+    "end": 39.5,
+    "text": "plutôt que le comparer."
+   }
+  ],
+  "real": {
+   "demo": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/E1/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/E1/02.png",
+       "start": 1.0,
+       "end": 1.6
+      },
+      {
+       "f": "real/E1/03.png",
+       "start": 1.6,
+       "end": 2.9
+      },
+      {
+       "f": "real/E1/04.png",
+       "start": 2.9,
+       "end": 4.0
+      },
+      {
+       "f": "real/E1/05.png",
+       "start": 4.0,
+       "end": 4.6
+      },
+      {
+       "f": "real/E1/06.png",
+       "start": 4.6,
+       "end": 5.8
+      },
+      {
+       "f": "real/E1/07.png",
+       "start": 5.8,
+       "end": 6.4
+      },
+      {
+       "f": "real/E1/08.png",
+       "start": 6.4,
+       "end": 7.4
+      },
+      {
+       "f": "real/E1/09.png",
+       "start": 7.4,
+       "end": 9.0
+      }
+     ],
+     "taps": [
+      {
+       "x": 195,
+       "y": 458,
+       "at": 1.48
+      },
+      {
+       "x": 195,
+       "y": 472,
+       "at": 4.48
+      },
+      {
+       "x": 195,
+       "y": 200,
+       "at": 6.28
+      }
+     ],
+     "oks": [
+      1.75,
+      4.75
+     ]
+    }
+   ],
+   "aura": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/AURA/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/AURA/02.png",
+       "start": 1.0,
+       "end": 2.0
+      },
+      {
+       "f": "real/AURA/03.png",
+       "start": 2.0,
+       "end": 2.5
+      },
+      {
+       "f": "real/AURA/04.png",
+       "start": 2.5,
+       "end": 5.1
+      }
+     ],
+     "taps": [
+      {
+       "x": 337,
+       "y": 667,
+       "at": 2.38
+      }
+     ],
+     "oks": [
+      2.65
+     ]
+    }
+   ]
+  },
+  "duration": 43.2,
+  "lines": {
+   "hook": "Ton bébé se réveille toujours après trente minutes ?",
+   "explain": "Chez le jeune bébé, un cycle de sommeil dure souvent autour de cinquante minutes, et une sieste peut n'en durer qu'un seul. Certains bébés se réveillent entre deux cycles et ont encore besoin d'aide pour se rendormir. D'autres les enchaînent plus facilement. Chaque bébé évolue à son rythme.",
+   "demo": "Dans HOMI, note simplement quand il s'endort et quand il se réveille. En quelques jours, son rythme apparaît.",
+   "outro": "Comprendre son rythme, plutôt que le comparer.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E2": {
+  "title": "Il faisait presque ses nuits…",
+  "caption": "Source : Santé publique France, 1000 premiers jours",
+  "segments": {
+   "hook": {
+    "start": 0.3,
+    "voice": 4.28,
+    "end": 5.18
+   },
+   "explain": {
+    "start": 5.18,
+    "voice": 14.11,
+    "end": 19.79
+   },
+   "store": {
+    "start": 19.79,
+    "voice": 2.35,
+    "end": 23.39
+   },
+   "demo": {
+    "start": 23.39,
+    "voice": 5.88,
+    "end": 29.89
+   },
+   "aura": {
+    "start": 29.89,
+    "voice": 2.77,
+    "end": 35.29
+   },
+   "outro": {
+    "start": 35.29,
+    "voice": 3.63,
+    "end": 39.42
+   },
+   "signature": {
+    "start": 39.42,
+    "end": 42.62
+   }
+  },
+  "cues": [
+   {
+    "start": 0.3,
+    "end": 1.912,
+    "text": "Il faisait presque ses nuits…"
+   },
+   {
+    "start": 1.912,
+    "end": 2.69,
+    "text": "et maintenant,"
+   },
+   {
+    "start": 2.69,
+    "end": 4.58,
+    "text": "il se réveille toutes les heures ?"
+   },
+   {
+    "start": 5.18,
+    "end": 6.539,
+    "text": "Pendant les premiers mois,"
+   },
+   {
+    "start": 6.539,
+    "end": 7.897,
+    "text": "le sommeil de bébé évolue."
+   },
+   {
+    "start": 7.897,
+    "end": 9.204,
+    "text": "Il arrive que les réveils"
+   },
+   {
+    "start": 9.204,
+    "end": 10.615,
+    "text": "redeviennent plus fréquents"
+   },
+   {
+    "start": 10.615,
+    "end": 11.503,
+    "text": "pendant un temps."
+   },
+   {
+    "start": 11.503,
+    "end": 13.071,
+    "text": "Cela ne signifie pas que tu as"
+   },
+   {
+    "start": 13.071,
+    "end": 14.43,
+    "text": "fait quelque chose de mal."
+   },
+   {
+    "start": 14.43,
+    "end": 15.371,
+    "text": "Son développement,"
+   },
+   {
+    "start": 15.371,
+    "end": 16.991,
+    "text": "ses besoins alimentaires et son"
+   },
+   {
+    "start": 16.991,
+    "end": 18.663,
+    "text": "environnement peuvent influencer"
+   },
+   {
+    "start": 18.663,
+    "end": 19.29,
+    "text": "son sommeil."
+   },
+   {
+    "start": 19.79,
+    "end": 21.737,
+    "text": "HOMI est disponible sur l'App"
+   },
+   {
+    "start": 21.737,
+    "end": 22.14,
+    "text": "Store."
+   },
+   {
+    "start": 23.39,
+    "end": 23.996,
+    "text": "Dans HOMI,"
+   },
+   {
+    "start": 23.996,
+    "end": 25.936,
+    "text": "compare ses nuits jour par jour,"
+   },
+   {
+    "start": 25.936,
+    "end": 27.876,
+    "text": "et retrouve des articles sourcés"
+   },
+   {
+    "start": 27.876,
+    "end": 29.27,
+    "text": "sur le sommeil de bébé."
+   },
+   {
+    "start": 29.89,
+    "end": 31.324,
+    "text": "Dis-moi ce que tu veux noter."
+   },
+   {
+    "start": 31.324,
+    "end": 32.66,
+    "text": "Je l'enregistre à ta place."
+   },
+   {
+    "start": 35.29,
+    "end": 36.567,
+    "text": "Son sommeil évolue."
+   },
+   {
+    "start": 36.567,
+    "end": 38.517,
+    "text": "Ton organisation peut évoluer"
+   },
+   {
+    "start": 38.517,
+    "end": 38.92,
+    "text": "aussi."
+   }
+  ],
+  "real": {
+   "demo": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/E2/01.png",
+       "start": 0,
+       "end": 1.4
+      },
+      {
+       "f": "real/E2/02.png",
+       "start": 1.4,
+       "end": 2.0
+      },
+      {
+       "f": "real/E2/03.png",
+       "start": 2.0,
+       "end": 3.8
+      },
+      {
+       "f": "real/E3/06.png",
+       "start": 3.8,
+       "end": 6.2
+      }
+     ],
+     "taps": [
+      {
+       "x": 324,
+       "y": 174,
+       "at": 1.88
+      }
+     ],
+     "oks": []
+    }
+   ],
+   "aura": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/AURA/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/AURA/02.png",
+       "start": 1.0,
+       "end": 2.0
+      },
+      {
+       "f": "real/AURA/03.png",
+       "start": 2.0,
+       "end": 2.5
+      },
+      {
+       "f": "real/AURA/04.png",
+       "start": 2.5,
+       "end": 5.1
+      }
+     ],
+     "taps": [
+      {
+       "x": 337,
+       "y": 667,
+       "at": 2.38
+      }
+     ],
+     "oks": [
+      2.65
+     ]
+    }
+   ]
+  },
+  "duration": 42.62,
+  "lines": {
+   "hook": "Il faisait presque ses nuits… et maintenant, il se réveille toutes les heures ?",
+   "explain": "Pendant les premiers mois, le sommeil de bébé évolue. Il arrive que les réveils redeviennent plus fréquents pendant un temps. Cela ne signifie pas que tu as fait quelque chose de mal. Son développement, ses besoins alimentaires et son environnement peuvent influencer son sommeil.",
+   "demo": "Dans HOMI, compare ses nuits jour par jour, et retrouve des articles sourcés sur le sommeil de bébé.",
+   "outro": "Son sommeil évolue. Ton organisation peut évoluer aussi.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E3": {
+  "title": "Pourquoi bébé pleure dès qu'on le pose ?",
+  "caption": "Source : Haute Autorité de santé, 2020",
+  "segments": {
+   "hook": {
+    "start": 0.3,
+    "voice": 4.21,
+    "end": 5.11
+   },
+   "explain": {
+    "start": 5.11,
+    "voice": 10.45,
+    "end": 16.06
+   },
+   "safe": {
+    "start": 16.06,
+    "voice": 10.03,
+    "end": 26.59
+   },
+   "store": {
+    "start": 26.59,
+    "voice": 2.35,
+    "end": 30.19
+   },
+   "demo": {
+    "start": 30.19,
+    "voice": 4.52,
+    "end": 37.19
+   },
+   "aura": {
+    "start": 37.19,
+    "voice": 2.77,
+    "end": 42.59
+   },
+   "outro": {
+    "start": 42.59,
+    "voice": 2.59,
+    "end": 45.68
+   },
+   "signature": {
+    "start": 45.68,
+    "end": 48.88
+   }
+  },
+  "cues": [
+   {
+    "start": 0.3,
+    "end": 1.372,
+    "text": "Dans tes bras,"
+   },
+   {
+    "start": 1.372,
+    "end": 1.984,
+    "text": "il dort."
+   },
+   {
+    "start": 1.984,
+    "end": 2.979,
+    "text": "Dans son lit,"
+   },
+   {
+    "start": 2.979,
+    "end": 3.745,
+    "text": "il pleure."
+   },
+   {
+    "start": 3.745,
+    "end": 4.51,
+    "text": "Pourquoi ?"
+   },
+   {
+    "start": 5.11,
+    "end": 5.905,
+    "text": "Dans tes bras,"
+   },
+   {
+    "start": 5.905,
+    "end": 7.325,
+    "text": "bébé retrouve ta chaleur,"
+   },
+   {
+    "start": 7.325,
+    "end": 8.915,
+    "text": "ton odeur et tes mouvements."
+   },
+   {
+    "start": 8.915,
+    "end": 10.846,
+    "text": "Le passage dans son lit change son"
+   },
+   {
+    "start": 10.846,
+    "end": 11.641,
+    "text": "environnement."
+   },
+   {
+    "start": 11.641,
+    "end": 13.231,
+    "text": "Certains bébés ont besoin de"
+   },
+   {
+    "start": 13.231,
+    "end": 14.992,
+    "text": "davantage d'accompagnement pour"
+   },
+   {
+    "start": 14.992,
+    "end": 15.56,
+    "text": "s'apaiser."
+   },
+   {
+    "start": 16.06,
+    "end": 17.555,
+    "text": "Pour dormir en sécurité,"
+   },
+   {
+    "start": 17.555,
+    "end": 19.549,
+    "text": "couche toujours bébé sur le dos,"
+   },
+   {
+    "start": 19.549,
+    "end": 19.985,
+    "text": "à plat,"
+   },
+   {
+    "start": 19.985,
+    "end": 21.293,
+    "text": "sur un matelas ferme,"
+   },
+   {
+    "start": 21.293,
+    "end": 22.539,
+    "text": "dans une turbulette,"
+   },
+   {
+    "start": 22.539,
+    "end": 24.533,
+    "text": "et dans un lit sans tour de lit,"
+   },
+   {
+    "start": 24.533,
+    "end": 26.09,
+    "text": "sans couette ni oreiller."
+   },
+   {
+    "start": 26.59,
+    "end": 28.537,
+    "text": "HOMI est disponible sur l'App"
+   },
+   {
+    "start": 28.537,
+    "end": 28.94,
+    "text": "Store."
+   },
+   {
+    "start": 30.19,
+    "end": 30.777,
+    "text": "Dans HOMI,"
+   },
+   {
+    "start": 30.777,
+    "end": 31.775,
+    "text": "note ses réveils,"
+   },
+   {
+    "start": 31.775,
+    "end": 33.712,
+    "text": "puis cherche des repères dans les"
+   },
+   {
+    "start": 33.712,
+    "end": 34.71,
+    "text": "articles sourcés."
+   },
+   {
+    "start": 37.19,
+    "end": 38.624,
+    "text": "Dis-moi ce que tu veux noter."
+   },
+   {
+    "start": 38.624,
+    "end": 39.96,
+    "text": "Je l'enregistre à ta place."
+   },
+   {
+    "start": 42.59,
+    "end": 43.848,
+    "text": "Accompagner bébé,"
+   },
+   {
+    "start": 43.848,
+    "end": 45.18,
+    "text": "sans culpabiliser."
+   }
+  ],
+  "real": {
+   "demo": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/E3/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/E3/02.png",
+       "start": 1.0,
+       "end": 1.6
+      },
+      {
+       "f": "real/E3/03.png",
+       "start": 1.6,
+       "end": 2.9
+      },
+      {
+       "f": "real/E3/04.png",
+       "start": 2.9,
+       "end": 3.5
+      },
+      {
+       "f": "real/E3/05.png",
+       "start": 3.5,
+       "end": 5.1
+      },
+      {
+       "f": "real/E3/06.png",
+       "start": 5.1,
+       "end": 6.7
+      }
+     ],
+     "taps": [
+      {
+       "x": 106,
+       "y": 470,
+       "at": 1.48
+      },
+      {
+       "x": 272,
+       "y": 444,
+       "at": 3.38
+      }
+     ],
+     "oks": [
+      1.75
+     ]
+    }
+   ],
+   "aura": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/AURA/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/AURA/02.png",
+       "start": 1.0,
+       "end": 2.0
+      },
+      {
+       "f": "real/AURA/03.png",
+       "start": 2.0,
+       "end": 2.5
+      },
+      {
+       "f": "real/AURA/04.png",
+       "start": 2.5,
+       "end": 5.1
+      }
+     ],
+     "taps": [
+      {
+       "x": 337,
+       "y": 667,
+       "at": 2.38
+      }
+     ],
+     "oks": [
+      2.65
+     ]
+    }
+   ]
+  },
+  "duration": 48.88,
+  "lines": {
+   "hook": "Dans tes bras, il dort. Dans son lit, il pleure. Pourquoi ?",
+   "explain": "Dans tes bras, bébé retrouve ta chaleur, ton odeur et tes mouvements. Le passage dans son lit change son environnement. Certains bébés ont besoin de davantage d'accompagnement pour s'apaiser.",
+   "safe": "Pour dormir en sécurité, couche toujours bébé sur le dos, à plat, sur un matelas ferme, dans une turbulette, et dans un lit sans tour de lit, sans couette ni oreiller.",
+   "demo": "Dans HOMI, note ses réveils, puis cherche des repères dans les articles sourcés.",
+   "outro": "Accompagner bébé, sans culpabiliser.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E4": {
+  "title": "Deux parents, deux nuits différentes",
+  "caption": "Source : Saxbe et al., Ann. Behav. Med., 2016",
+  "segments": {
+   "hook": {
+    "start": 0.3,
+    "voice": 4.75,
+    "end": 5.65
+   },
+   "explain": {
+    "start": 5.65,
+    "voice": 11.31,
+    "end": 17.46
+   },
+   "store": {
+    "start": 17.46,
+    "voice": 2.35,
+    "end": 21.06
+   },
+   "demo": {
+    "start": 21.06,
+    "voice": 5.07,
+    "end": 30.56
+   },
+   "aura": {
+    "start": 30.56,
+    "voice": 2.77,
+    "end": 35.96
+   },
+   "outro": {
+    "start": 35.96,
+    "voice": 3.55,
+    "end": 40.01
+   },
+   "signature": {
+    "start": 40.01,
+    "end": 43.21
+   }
+  },
+  "cues": [
+   {
+    "start": 0.3,
+    "end": 1.009,
+    "text": "Même bébé."
+   },
+   {
+    "start": 1.009,
+    "end": 1.718,
+    "text": "Même nuit."
+   },
+   {
+    "start": 1.718,
+    "end": 3.349,
+    "text": "Deux niveaux de fatigue"
+   },
+   {
+    "start": 3.349,
+    "end": 5.05,
+    "text": "complètement différents."
+   },
+   {
+    "start": 5.65,
+    "end": 7.304,
+    "text": "Quand une seule personne assure"
+   },
+   {
+    "start": 7.304,
+    "end": 8.211,
+    "text": "tous les réveils,"
+   },
+   {
+    "start": 8.211,
+    "end": 9.598,
+    "text": "la fatigue peut rapidement"
+   },
+   {
+    "start": 9.598,
+    "end": 10.238,
+    "text": "s'accumuler."
+   },
+   {
+    "start": 10.238,
+    "end": 11.945,
+    "text": "Organiser des relais adaptés aux"
+   },
+   {
+    "start": 11.945,
+    "end": 13.599,
+    "text": "besoins de bébé permet de mieux"
+   },
+   {
+    "start": 13.599,
+    "end": 14.986,
+    "text": "répartir certaines tâches,"
+   },
+   {
+    "start": 14.986,
+    "end": 16.64,
+    "text": "et de préserver des périodes de"
+   },
+   {
+    "start": 16.64,
+    "end": 16.96,
+    "text": "repos."
+   },
+   {
+    "start": 17.46,
+    "end": 19.407,
+    "text": "HOMI est disponible sur l'App"
+   },
+   {
+    "start": 19.407,
+    "end": 19.81,
+    "text": "Store."
+   },
+   {
+    "start": 21.06,
+    "end": 22.977,
+    "text": "Avec le relais de nuit de HOMI,"
+   },
+   {
+    "start": 22.977,
+    "end": 24.461,
+    "text": "chacun sait qui se lève,"
+   },
+   {
+    "start": 24.461,
+    "end": 26.13,
+    "text": "et chacun confirme sa nuit."
+   },
+   {
+    "start": 30.56,
+    "end": 31.994,
+    "text": "Dis-moi ce que tu veux noter."
+   },
+   {
+    "start": 31.994,
+    "end": 33.33,
+    "text": "Je l'enregistre à ta place."
+   },
+   {
+    "start": 35.96,
+    "end": 37.216,
+    "text": "Vous êtes deux parents."
+   },
+   {
+    "start": 37.216,
+    "end": 39.073,
+    "text": "Vous méritez tous les deux de vous"
+   },
+   {
+    "start": 39.073,
+    "end": 39.51,
+    "text": "reposer."
+   }
+  ],
+  "real": {
+   "demo": [
+    {
+     "label": "Téléphone de maman",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/E4/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/E4/02.png",
+       "start": 1.0,
+       "end": 1.6
+      },
+      {
+       "f": "real/E4/03.png",
+       "start": 1.6,
+       "end": 2.2
+      },
+      {
+       "f": "real/E4/04.png",
+       "start": 2.2,
+       "end": 3.8
+      },
+      {
+       "f": "real/E4/05.png",
+       "start": 3.8,
+       "end": 6.2
+      },
+      {
+       "f": "real/E4/09.png",
+       "start": 6.2,
+       "end": 9.2
+      }
+     ],
+     "taps": [
+      {
+       "x": 195,
+       "y": 404,
+       "at": 1.48
+      },
+      {
+       "x": 271,
+       "y": 393,
+       "at": 2.08
+      }
+     ],
+     "oks": [
+      2.35
+     ]
+    },
+    {
+     "label": "Téléphone de Sam (coparent)",
+     "start": 3.6,
+     "shots": [
+      {
+       "f": "real/E4/06.png",
+       "start": 3.6,
+       "end": 5.0
+      },
+      {
+       "f": "real/E4/07.png",
+       "start": 5.0,
+       "end": 5.6
+      },
+      {
+       "f": "real/E4/08.png",
+       "start": 5.6,
+       "end": 9.2
+      }
+     ],
+     "taps": [
+      {
+       "x": 195,
+       "y": 750,
+       "at": 5.48
+      }
+     ],
+     "oks": [
+      5.75
+     ]
+    }
+   ],
+   "aura": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/AURA/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/AURA/02.png",
+       "start": 1.0,
+       "end": 2.0
+      },
+      {
+       "f": "real/AURA/03.png",
+       "start": 2.0,
+       "end": 2.5
+      },
+      {
+       "f": "real/AURA/04.png",
+       "start": 2.5,
+       "end": 5.1
+      }
+     ],
+     "taps": [
+      {
+       "x": 337,
+       "y": 667,
+       "at": 2.38
+      }
+     ],
+     "oks": [
+      2.65
+     ]
+    }
+   ]
+  },
+  "duration": 43.21,
+  "lines": {
+   "hook": "Même bébé. Même nuit. Deux niveaux de fatigue complètement différents.",
+   "explain": "Quand une seule personne assure tous les réveils, la fatigue peut rapidement s'accumuler. Organiser des relais adaptés aux besoins de bébé permet de mieux répartir certaines tâches, et de préserver des périodes de repos.",
+   "demo": "Avec le relais de nuit de HOMI, chacun sait qui se lève, et chacun confirme sa nuit.",
+   "outro": "Vous êtes deux parents. Vous méritez tous les deux de vous reposer.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ },
+ "E5": {
+  "title": "Tu changes ses horaires tous les jours ?",
+  "caption": "Source : Mindell et al., revue Sleep, 2009",
+  "segments": {
+   "hook": {
+    "start": 0.3,
+    "voice": 2.85,
+    "end": 3.75
+   },
+   "explain": {
+    "start": 3.75,
+    "voice": 12.43,
+    "end": 16.68
+   },
+   "store": {
+    "start": 16.68,
+    "voice": 2.35,
+    "end": 20.28
+   },
+   "demo": {
+    "start": 20.28,
+    "voice": 6.69,
+    "end": 27.57
+   },
+   "aura": {
+    "start": 27.57,
+    "voice": 2.77,
+    "end": 32.97
+   },
+   "outro": {
+    "start": 32.97,
+    "voice": 2.93,
+    "end": 36.4
+   },
+   "signature": {
+    "start": 36.4,
+    "end": 39.6
+   }
+  },
+  "cues": [
+   {
+    "start": 0.3,
+    "end": 1.541,
+    "text": "Tu modifies les horaires de"
+   },
+   {
+    "start": 1.541,
+    "end": 3.104,
+    "text": "sommeil de ton bébé tous les jours"
+   },
+   {
+    "start": 3.104,
+    "end": 3.15,
+    "text": "?"
+   },
+   {
+    "start": 3.75,
+    "end": 4.845,
+    "text": "Quand bébé dort mal,"
+   },
+   {
+    "start": 4.845,
+    "end": 6.707,
+    "text": "on a parfois envie de tout changer"
+   },
+   {
+    "start": 6.707,
+    "end": 7.474,
+    "text": "en même temps."
+   },
+   {
+    "start": 7.474,
+    "end": 7.966,
+    "text": "Pourtant,"
+   },
+   {
+    "start": 7.966,
+    "end": 9.554,
+    "text": "observer ses habitudes et ses"
+   },
+   {
+    "start": 9.554,
+    "end": 11.197,
+    "text": "signes de fatigue peut aider à"
+   },
+   {
+    "start": 11.197,
+    "end": 12.785,
+    "text": "mieux comprendre ses besoins."
+   },
+   {
+    "start": 12.785,
+    "end": 14.428,
+    "text": "Une routine calme et régulière"
+   },
+   {
+    "start": 14.428,
+    "end": 16.18,
+    "text": "peut aussi faciliter le coucher."
+   },
+   {
+    "start": 16.68,
+    "end": 18.627,
+    "text": "HOMI est disponible sur l'App"
+   },
+   {
+    "start": 18.627,
+    "end": 19.03,
+    "text": "Store."
+   },
+   {
+    "start": 20.28,
+    "end": 20.867,
+    "text": "Dans HOMI,"
+   },
+   {
+    "start": 20.867,
+    "end": 22.803,
+    "text": "suis ses siestes jour après jour,"
+   },
+   {
+    "start": 22.803,
+    "end": 24.681,
+    "text": "et regarde ses moyennes sur sept"
+   },
+   {
+    "start": 24.681,
+    "end": 26.677,
+    "text": "jours avant de changer quoi que ce"
+   },
+   {
+    "start": 26.677,
+    "end": 26.97,
+    "text": "soit."
+   },
+   {
+    "start": 27.57,
+    "end": 29.004,
+    "text": "Dis-moi ce que tu veux noter."
+   },
+   {
+    "start": 29.004,
+    "end": 30.34,
+    "text": "Je l'enregistre à ta place."
+   },
+   {
+    "start": 32.97,
+    "end": 34.516,
+    "text": "Observe son rythme."
+   },
+   {
+    "start": 34.516,
+    "end": 35.9,
+    "text": "Adapte-toi à lui."
+   }
+  ],
+  "real": {
+   "demo": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/E5/01.png",
+       "start": 0,
+       "end": 1.4
+      },
+      {
+       "f": "real/E5/02.png",
+       "start": 1.4,
+       "end": 2.0
+      },
+      {
+       "f": "real/E5/03.png",
+       "start": 2.0,
+       "end": 4.0
+      },
+      {
+       "f": "real/E5/04.png",
+       "start": 4.0,
+       "end": 6.6
+      }
+     ],
+     "taps": [
+      {
+       "x": 195,
+       "y": 200,
+       "at": 1.88
+      }
+     ],
+     "oks": []
+    }
+   ],
+   "aura": [
+    {
+     "label": "",
+     "start": 0,
+     "shots": [
+      {
+       "f": "real/AURA/01.png",
+       "start": 0,
+       "end": 1.0
+      },
+      {
+       "f": "real/AURA/02.png",
+       "start": 1.0,
+       "end": 2.0
+      },
+      {
+       "f": "real/AURA/03.png",
+       "start": 2.0,
+       "end": 2.5
+      },
+      {
+       "f": "real/AURA/04.png",
+       "start": 2.5,
+       "end": 5.1
+      }
+     ],
+     "taps": [
+      {
+       "x": 337,
+       "y": 667,
+       "at": 2.38
+      }
+     ],
+     "oks": [
+      2.65
+     ]
+    }
+   ]
+  },
+  "duration": 39.6,
+  "lines": {
+   "hook": "Tu modifies les horaires de sommeil de ton bébé tous les jours ?",
+   "explain": "Quand bébé dort mal, on a parfois envie de tout changer en même temps. Pourtant, observer ses habitudes et ses signes de fatigue peut aider à mieux comprendre ses besoins. Une routine calme et régulière peut aussi faciliter le coucher.",
+   "demo": "Dans HOMI, suis ses siestes jour après jour, et regarde ses moyennes sur sept jours avant de changer quoi que ce soit.",
+   "outro": "Observe son rythme. Adapte-toi à lui.",
+   "aura": "Dis-moi ce que tu veux noter. Je l'enregistre à ta place.",
+   "store": "HOMI est disponible sur l'App Store."
+  }
+ }
+}

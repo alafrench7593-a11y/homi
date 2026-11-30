@@ -1,0 +1,92 @@
+{
+ "E1": [
+  {
+   "shot": 2,
+   "x": 195,
+   "y": 458,
+   "label": "Mon enfant s'endort"
+  },
+  {
+   "shot": 5,
+   "x": 195,
+   "y": 472,
+   "label": "Mon enfant se réveille"
+  },
+  {
+   "shot": 7,
+   "x": 195,
+   "y": 200,
+   "label": "Tendances"
+  }
+ ],
+ "E2": [
+  {
+   "shot": 2,
+   "x": 324,
+   "y": 174,
+   "label": "14 jours"
+  },
+  {
+   "shot": 6,
+   "x": 337,
+   "y": 667,
+   "label": "Envoyer"
+  },
+  {
+   "shot": 8,
+   "x": 109,
+   "y": 528,
+   "label": "Léo"
+  }
+ ],
+ "E3": [
+  {
+   "shot": 2,
+   "x": 106,
+   "y": 470,
+   "label": "Réveil pendant la nuit"
+  },
+  {
+   "shot": 4,
+   "x": 272,
+   "y": 444,
+   "label": "Sécurité du sommeil"
+  }
+ ],
+ "E4": [
+  {
+   "shot": 2,
+   "x": 195,
+   "y": 404,
+   "label": "Enregistrer ce planning"
+  },
+  {
+   "shot": 3,
+   "x": 271,
+   "y": 393,
+   "label": "Enregistrer (confirmation)"
+  },
+  {
+   "shot": 7,
+   "x": 195,
+   "y": 750,
+   "label": "Je confirme"
+  }
+ ],
+ "E5": [
+  {
+   "shot": 2,
+   "x": 195,
+   "y": 200,
+   "label": "Tendances"
+  }
+ ],
+ "AURA": [
+  {
+   "shot": 3,
+   "x": 337,
+   "y": 667,
+   "label": "Envoyer"
+  }
+ ]
+}
