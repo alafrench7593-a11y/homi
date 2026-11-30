@@ -19,9 +19,9 @@ export const FEATURES = {
   webDemoOpen: true,
   /**
    * « J'ai un code ambassadeur » dans le paywall : masqué pour la 1re soumission (24/11/2026, audit App Store) tant que
-   * les codes d'offre ne sont pas créés dans App Store Connect (sinon l'écran d'Apple affiche une erreur).
+   * les codes d'offre ne sont pas créés dans App Store Connect (sinon l'écran d'Apple affiche une erreur). Activé le 30/11/2026 (app validée).
    */
-  ambassadorOfferCodes: false,
+  ambassadorOfferCodes: true,
 };
 
 export const aiAssistantOnline = (): boolean => FEATURES.aiAssistantOnline;
