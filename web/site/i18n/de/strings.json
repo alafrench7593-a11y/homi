@@ -1,0 +1,68 @@
+{
+  "htmlLang": "de",
+  "ogLocale": "de_DE",
+  "home": "Startseite",
+  "crumbs": "Brotkrumennavigation",
+  "faqTitle": "Häufige Fragen",
+  "exploreTitle": "HOMI entdecken",
+  "shotAlt": "Echter Bildschirm der HOMI-App: {name}",
+  "pages": {
+    "home": "Startseite",
+    "features": "Funktionen",
+    "aura": "Aura",
+    "contact": "Kontakt",
+    "download": "HOMI herunterladen",
+    "pricing": "Preise",
+    "about": "Über HOMI"
+  },
+  "features": {
+    "title": "HOMI-Funktionen — {count} echte Tools für das Familienleben",
+    "desc": "Alle Tools der HOMI-App, von der Schwangerschaft bis zum 10. Geburtstag deines Kindes: Schlaf, Fläschchen, Stillen, Wachstum, Übergabe zwischen Eltern, Familienorganisation und mehr.",
+    "itemList": "HOMI-Funktionen",
+    "stageAll": "Alle",
+    "stages": {
+      "ttc": "Kinderwunsch",
+      "pregnancy": "Schwangerschaft",
+      "postpartum": "Nach der Geburt",
+      "baby": "Baby (0–2 Jahre)",
+      "child": "Kind",
+      "family": "Die ganze Familie"
+    },
+    "cam": "Echter Bildschirm oben",
+    "galleryAlt": "Bildschirm „{label}“ in der HOMI-App",
+    "extra": {
+      "accueil": [
+        "Übersicht",
+        "Die ganze Familie auf einem Bildschirm."
+      ],
+      "croissance": [
+        "Wachstumskurven",
+        "Gewicht, Größe und WHO-Referenzwerte als Kurven."
+      ],
+      "contractions": [
+        "Wehen-Timer",
+        "Ein Tippen zu Beginn, eins am Ende: Dauer und Abstand werden berechnet."
+      ]
+    }
+  },
+  "js": {
+    "h": "h ",
+    "min": " min",
+    "relayFixed": "Aus dem Tagebuch aktualisiert: Das korrigierte Nickerchen (1h 10) steht schon in der Zusammenfassung.",
+    "relayInit": "Diese Werte stammen aus dem Tagebuch: Korrigiere sie oben, dann ändern sie sich auch hier.",
+    "liveFixed": "Nickerchen korrigiert: 1h 10, von 13:10 bis 14:20. Nickerchen gesamt: 1h 55, 15 Minuten weniger. Juliens Zusammenfassung ist aktuell.",
+    "liveInit": "Nickerchen wieder auf 1h 25, von 13:10 bis 14:35. Nickerchen gesamt: 2h 10.",
+    "correctDone": "Korrigiert: um 14:20 aufgewacht",
+    "correctTodo": "Ende korrigieren: 14:20",
+    "tool": " Tool",
+    "tools": " Tools",
+    "defaultSubject": "Anfrage",
+    "mailNote": "Der Button öffnet deine E-Mail-App mit deiner bereits verfassten Nachricht. Du kannst auch direkt an {TO} schreiben.",
+    "secureNote": "Sicherer Versand. Du kannst auch deine E-Mail-App nutzen.",
+    "incomplete": "Bitte fülle alle Felder aus und stimme der Bearbeitung deiner Anfrage zu.",
+    "sending": "Wird gesendet…",
+    "failed": "Deine Nachricht wurde nicht gesendet. Versuche es erneut oder nutze „Meine E-Mail-App öffnen“.",
+    "send": "Senden"
+  },
+  "skip": "Zum Inhalt springen"
+}

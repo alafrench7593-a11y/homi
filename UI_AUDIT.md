@@ -50,3 +50,6 @@ P1 corrigés : faute « vous le souhaites » (transformation tu→vous) ; résul
 Composants existants réutilisés : StepTitle/HeroArt/Cascade (TrialStart, même registre que l'ancienne étape Premium), `Banner` (bandeau), `PaywallWhite` en mode `expired` (formules, frise, conditions, liens). Jetons du thème seulement ; compte à rebours en chiffres tabulaires ; liens ≥ 44 pt.
 Porte de fin : tsc propre ; Jest ciblé vert (appTrial, i18n, hardcodedColors, premiumStrict, firstWin, paywall, onboarding, subscription…).
 Non vérifié : rendu réel (320 × 568, 390 × 844, texte 1,3, sombre) et `e2e/audit_ux.py` non relancés pour ces trois écrans ; e2e/onboarding_immersif.py adapté mais non exécuté ; achats sandbox et rappels sur iPhone réel.
+## 01/12/2026 — site multilingue : pages clés en anglais, allemand, espagnol et italien
+Porte de fin (site web) : 28 pages (accueil, fonctionnalités, Aura, contact, télécharger, tarifs, à propos × en/de/es/it) rendues à 320, 390 et 1366 px : 0 débordement, 0 erreur JavaScript ; démo sommeil (correction 14:20) et filtre du catalogue exercés en allemand et italien ; hreflang (fr, en, de, es, it, x-default) et sélecteur de langue au pied de page ; e2e/site_menu_contact.py 20/20.
+Non vérifié : relecture des traductions par une personne de langue maternelle ; captures d'écran de l'app restées en français (signalé sur la page Fonctionnalités).

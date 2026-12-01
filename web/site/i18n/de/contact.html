@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6834794892">
+<title>HOMI kontaktieren — Support, Botschafter, Partnerschaften, Presse</title>
+<meta name="description" content="Schreib dem HOMI-Team: Support, Anmeldung, Abo, Fehler, Vorschlag, Botschafterprogramm, Partnerschaft, Presse oder Datenschutz. Wir antworten innerhalb von höchstens einem Monat.">
+<meta name="robots" content="{{ROBOTS}}">
+<link rel="canonical" href="{{SITE_URL}}{{P}}/contact">
+{{HREFLANG}}
+<meta property="og:title" content="HOMI kontaktieren">
+<meta property="og:description" content="Support, Partnerschaften, Presse: Schreib dem HOMI-Team.">
+<meta property="og:locale" content="{{OG_LOCALE}}">
+<meta property="og:image" content="{{SITE_URL}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/site/fonts/Manrope_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v={{VERSION}}">
+<link rel="stylesheet" href="/site/contact.css?v={{VERSION}}">
+<script type="application/ld+json">{{JSONLD}}</script>
+<script type="application/json" id="homi-i18n">{{I18N}}</script>
+</head>
+<body>
+<div class="pearl" aria-hidden="true"><span class="orb orb-a" data-depth="0.18"></span><span class="orb orb-b" data-depth="-0.12"></span></div>
+<a class="skip" href="#contact">Zum Formular springen</a>
+<!--HOMI_MENU-->
+<main>
+  <section class="chapter" aria-labelledby="t-contact">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="{{P}}">Startseite</a> <span aria-hidden="true">›</span> <span>Kontakt</span></nav>
+      <p class="eyebrow">Kontakt</p>
+      <h1 id="t-contact" class="display lines"><span class="line"><span>Eine Frage?</span></span> <span class="line line-soft"><span>Wir antworten.</span></span></h1>
+      <p class="lead">Wähle ein Thema: Deine Nachricht geht direkt an das HOMI-Team unter <a href="mailto:homixyz@gmail.com">homixyz@gmail.com</a>. Wir antworten innerhalb von höchstens einem Monat. Du kannst uns auf Englisch oder Französisch schreiben.</p>
+      <p class="fine">Medizinischer Notfall: Ruf die örtliche Notrufnummer an (112 in der gesamten Europäischen Union). HOMI bearbeitet keine Notfälle und ersetzt keine medizinische Fachkraft.</p>
+
+      <form id="contact" class="card contact-form" novalidate data-endpoint="{{CONTACT_ENDPOINT}}">
+        <label>Thema
+          <select name="category" required>
+            <option value="Assistance technique">Technischer Support</option>
+            <option value="Problème de connexion">Problem bei der Anmeldung</option>
+            <option value="Abonnement">Abo</option>
+            <option value="Facturation">Abrechnung</option>
+            <option value="Signaler un bug">Fehler melden</option>
+            <option value="Suggestion de fonctionnalité">Funktionsvorschlag</option>
+            <option value="Programme Ambassadeurs">Botschafterprogramm</option>
+            <option value="Collaboration">Zusammenarbeit</option>
+            <option value="Partenariat">Partnerschaft</option>
+            <option value="Presse">Presse</option>
+            <option value="Protection des données">Datenschutz</option>
+            <option value="Autre demande">Sonstige Anfrage</option>
+          </select></label>
+        <div class="row2">
+          <label>Vorname <input name="name" autocomplete="given-name" maxlength="60" required></label>
+          <label>E-Mail-Adresse <input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+        </div>
+        <label>Betreff <input name="subject" maxlength="120" required></label>
+        <label>Nachricht <textarea name="message" rows="7" maxlength="5000" required></textarea></label>
+        <p class="fine">Gib keine ausführlichen Gesundheitsdaten an: Für unsere Antwort brauchen wir sie nicht.</p>
+        <label class="hp" aria-hidden="true">Leer lassen <input name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="consent"><input type="checkbox" name="consent" required> Ich bin einverstanden, dass HOMI diese Angaben nutzt, um meine Anfrage zu beantworten (<a href="/confidentialite/{{LANG}}/">Datenschutz</a>).</label>
+        <p class="contact-error" role="alert" hidden></p>
+        <div class="cta-row">
+          <button class="btn btn-primary btn-lg" type="submit" data-cta="contact-send">Senden</button>
+          <a class="btn btn-secondary btn-lg" href="mailto:homixyz@gmail.com" data-mail>Meine E-Mail-App öffnen</a>
+        </div>
+        <p class="fine muted" data-mode-note></p>
+      </form>
+      <div class="card contact-done" role="status" hidden tabindex="-1"><h2>Nachricht erhalten.</h2><p>Danke, das HOMI-Team antwortet an die angegebene Adresse.</p></div>
+    </div>
+  </section>
+</main>
+<!--HOMI_FOOTER-->
+<script src="/site/site.js?v={{VERSION}}" defer></script>
+<script src="/site/contact.js?v={{VERSION}}" defer></script>
+</body>
+</html>

@@ -8,6 +8,7 @@
   var none = document.getElementById('feat-none');
   var stage = 'all';
   var hits = null;
+  var L = {}; try { var li = document.getElementById('homi-i18n'); if (li) L = JSON.parse(li.textContent) || {}; } catch (e) { L = {}; }
   function apply() {
     var n = 0;
     items.forEach(function (li) {
@@ -17,7 +18,7 @@
       if (!li.hidden) n++;
     });
     cats.forEach(function (c) { c.hidden = !c.querySelector('.feat-item:not([hidden])'); });
-    count.textContent = n + (n > 1 ? ' outils' : ' outil');
+    count.textContent = n + (n > 1 ? (L.tools || ' outils') : (L.tool || ' outil'));
     none.hidden = n > 0;
   }
   Array.prototype.forEach.call(document.querySelectorAll('.feat-chips button'), function (b) {
@@ -32,9 +33,9 @@
     clearTimeout(timer);
     timer = setTimeout(function () {
       var v = q.value.trim();
-      if (!v || !window.homiTools) { hits = null; return apply(); }
-      // moteur de l'app (synonymes, fautes courantes) puis repli sur le texte des cartes
-      var r = window.homiTools.search(v);
+      if (!v) { hits = null; return apply(); }
+      // moteur de l'app (synonymes, fautes courantes ; pages en français) puis repli sur le texte des cartes
+      var r = window.homiTools ? window.homiTools.search(v) : { results: [] };
       var ids = (r.results || []).map(function (t) { return t.id; });
       var low = v.toLowerCase();
       items.forEach(function (li) { if (li.textContent.toLowerCase().indexOf(low) >= 0 && ids.indexOf(li.dataset.id) < 0) ids.push(li.dataset.id); });

@@ -76,11 +76,13 @@
   }
 
   // ------------------------------------------------------------ sieste de Léa : 13:10 → 14:35 (1 h 25), corrigée à 14:20 (1 h 10)
+  // textes traduits (pages /en, /de, /es, /it) : <script id="homi-i18n" type="application/json"> ; le français par défaut
+  var L = {}; try { var li = document.getElementById('homi-i18n'); if (li) L = JSON.parse(li.textContent) || {}; } catch (e) { L = {}; }
   var START = 13 * 60 + 10, END = 14 * 60 + 35, FIXED_END = 14 * 60 + 20, MORNING = 45;
   var state = { end: END };
-  var dur = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + ' h ' + (r < 10 ? '0' + r : r) : r + ' min'; };
+  var dur = function (m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + (L.h || ' h ') + (r < 10 ? '0' + r : r) : r + (L.min || ' min'); };
   var clock = function (m) { var h = Math.floor(m / 60), r = m % 60; return (h < 10 ? '0' : '') + h + ':' + (r < 10 ? '0' : '') + r; };
-  var clockH = function (m) { var h = Math.floor(m / 60), r = m % 60; return h + ' h ' + (r < 10 ? '0' + r : r); };
+  var clockH = function (m) { var h = Math.floor(m / 60), r = m % 60; return L.h ? clock(m) : h + ' h ' + (r < 10 ? '0' + r : r); };
 
   function setAll(name, text, flash) {
     document.querySelectorAll('[data-bind="' + name + '"]').forEach(function (el) {
@@ -100,7 +102,7 @@
     if (delta) { delta.textContent = fixed ? '−15 min' : ' '; delta.classList.toggle('on', fixed); }
     var sleep = document.querySelector('[data-sleep]');
     if (sleep) sleep.setAttribute('data-state', fixed ? 'fixed' : 'initial');
-    setAll('relaySync', fixed ? 'Mis à jour depuis le journal : la sieste corrigée (1 h 10) est déjà dans le résumé.' : 'Les chiffres viennent du journal : corrigez-les plus haut, ils changent ici.', flash);
+    setAll('relaySync', fixed ? (L.relayFixed || 'Mis à jour depuis le journal : la sieste corrigée (1 h 10) est déjà dans le résumé.') : (L.relayInit || 'Les chiffres viennent du journal : corrigez-les plus haut, ils changent ici.'), flash);
   }
 
   // Chiffres qui défilent (1 h 25 → 1 h 10, 2 h 10 → 1 h 55) pendant que le segment se raccourcit
@@ -126,8 +128,8 @@
   function announce() {
     var live = document.querySelector('[data-live]');
     if (live) live.textContent = state.end === FIXED_END
-      ? 'Sieste corrigée : 1 h 10, de 13 h 10 à 14 h 20. Total des siestes : 1 h 55, soit 15 minutes de moins. Le résumé pour Julien est à jour.'
-      : 'Sieste revenue à 1 h 25, de 13 h 10 à 14 h 35. Total des siestes : 2 h 10.';
+      ? (L.liveFixed || 'Sieste corrigée : 1 h 10, de 13 h 10 à 14 h 20. Total des siestes : 1 h 55, soit 15 minutes de moins. Le résumé pour Julien est à jour.')
+      : (L.liveInit || 'Sieste revenue à 1 h 25, de 13 h 10 à 14 h 35. Total des siestes : 2 h 10.');
   }
   var correct = document.querySelector('[data-correct]');
   var undo = document.querySelector('[data-undo]');
@@ -136,13 +138,13 @@
     correct.addEventListener('click', function () {
       if (state.end === FIXED_END) return;
       animateTo(FIXED_END);
-      correct.disabled = true; correct.setAttribute('aria-pressed', 'true'); correct.textContent = 'Corrigé : réveil à 14 h 20';
+      correct.disabled = true; correct.setAttribute('aria-pressed', 'true'); correct.textContent = L.correctDone || 'Corrigé : réveil à 14 h 20';
       undo.hidden = false;
     });
     undo.addEventListener('click', function () {
       if (state.end === END) return;
       animateTo(END);
-      correct.disabled = false; correct.setAttribute('aria-pressed', 'false'); correct.textContent = 'Corriger la fin : 14 h 20';
+      correct.disabled = false; correct.setAttribute('aria-pressed', 'false'); correct.textContent = L.correctTodo || 'Corriger la fin : 14 h 20';
       undo.hidden = true;
       correct.focus();
     });

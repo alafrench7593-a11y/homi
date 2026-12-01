@@ -1,0 +1,68 @@
+{
+  "htmlLang": "es",
+  "ogLocale": "es_ES",
+  "home": "Inicio",
+  "crumbs": "Ruta de navegación",
+  "faqTitle": "Preguntas frecuentes",
+  "exploreTitle": "Explora HOMI",
+  "shotAlt": "Pantalla real de la app HOMI: {name}",
+  "pages": {
+    "home": "Inicio",
+    "features": "Funciones",
+    "aura": "Aura",
+    "contact": "Contacto",
+    "download": "Descargar HOMI",
+    "pricing": "Precios",
+    "about": "Sobre HOMI"
+  },
+  "features": {
+    "title": "Funciones de HOMI — {count} herramientas reales para la vida familiar",
+    "desc": "Todas las herramientas de la app HOMI, del embarazo a los 10 años de tu hijo: sueño, biberones, lactancia, crecimiento, relevo entre padres, organización familiar y mucho más.",
+    "itemList": "Funciones de HOMI",
+    "stageAll": "Todas",
+    "stages": {
+      "ttc": "Buscando un bebé",
+      "pregnancy": "Embarazo",
+      "postpartum": "Después del parto",
+      "baby": "Bebé (0–2 años)",
+      "child": "Niño",
+      "family": "Toda la familia"
+    },
+    "cam": "Pantalla real arriba",
+    "galleryAlt": "Pantalla “{label}” de la app HOMI",
+    "extra": {
+      "accueil": [
+        "Panel de inicio",
+        "Toda la familia en una sola pantalla."
+      ],
+      "croissance": [
+        "Curvas de crecimiento",
+        "Peso, talla y referencias de la OMS en gráficos."
+      ],
+      "contractions": [
+        "Cronómetro de contracciones",
+        "Un toque al empezar, otro al terminar: se calculan la duración y el intervalo."
+      ]
+    }
+  },
+  "js": {
+    "h": "h ",
+    "min": " min",
+    "relayFixed": "Actualizado desde el diario: la siesta corregida (1h 10) ya está en el resumen.",
+    "relayInit": "Estas cifras vienen del diario: corrígelas arriba y cambian aquí.",
+    "liveFixed": "Siesta corregida: 1h 10, de 13:10 a 14:20. Total de siestas: 1h 55, 15 minutos menos. El resumen de Julien está al día.",
+    "liveInit": "Siesta de nuevo en 1h 25, de 13:10 a 14:35. Total de siestas: 2h 10.",
+    "correctDone": "Corregido: se despertó a las 14:20",
+    "correctTodo": "Corregir la hora de fin: 14:20",
+    "tool": " herramienta",
+    "tools": " herramientas",
+    "defaultSubject": "Consulta",
+    "mailNote": "El botón abre tu app de correo con el mensaje ya escrito. También puedes escribir directamente a {TO}.",
+    "secureNote": "Envío seguro. También puedes usar tu app de correo.",
+    "incomplete": "Rellena todos los campos y acepta el tratamiento de tu consulta.",
+    "sending": "Enviando…",
+    "failed": "Tu mensaje no se ha enviado. Inténtalo de nuevo o usa “Abrir mi app de correo”.",
+    "send": "Enviar"
+  },
+  "skip": "Ir al contenido"
+}

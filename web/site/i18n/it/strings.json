@@ -1,0 +1,68 @@
+{
+  "htmlLang": "it",
+  "ogLocale": "it_IT",
+  "home": "Home",
+  "crumbs": "Percorso",
+  "faqTitle": "Domande frequenti",
+  "exploreTitle": "Esplora HOMI",
+  "shotAlt": "Schermata reale dell’app HOMI: {name}",
+  "pages": {
+    "home": "Home",
+    "features": "Funzionalità",
+    "aura": "Aura",
+    "contact": "Contatti",
+    "download": "Scarica HOMI",
+    "pricing": "Prezzi",
+    "about": "Chi siamo"
+  },
+  "features": {
+    "title": "Funzionalità di HOMI — {count} strumenti reali per la vita in famiglia",
+    "desc": "Tutti gli strumenti dell’app HOMI, dalla gravidanza ai 10 anni di tuo figlio: sonno, biberon, allattamento, crescita, passaggio di consegne tra genitori, organizzazione familiare e molto altro.",
+    "itemList": "Funzionalità di HOMI",
+    "stageAll": "Tutte",
+    "stages": {
+      "ttc": "Desiderio di un figlio",
+      "pregnancy": "Gravidanza",
+      "postpartum": "Dopo il parto",
+      "baby": "Neonato (0–2 anni)",
+      "child": "Bambino",
+      "family": "Tutta la famiglia"
+    },
+    "cam": "Schermata reale qui sopra",
+    "galleryAlt": "Schermata “{label}” nell’app HOMI",
+    "extra": {
+      "accueil": [
+        "Bacheca",
+        "Tutta la famiglia in un’unica schermata."
+      ],
+      "croissance": [
+        "Curve di crescita",
+        "Peso, altezza e riferimenti OMS in grafici."
+      ],
+      "contractions": [
+        "Cronometro delle contrazioni",
+        "Un tocco all’inizio, uno alla fine: durata e intervallo vengono calcolati."
+      ]
+    }
+  },
+  "js": {
+    "h": "h ",
+    "min": " min",
+    "relayFixed": "Aggiornato dal diario: il pisolino corretto (1h 10) è già nel riepilogo.",
+    "relayInit": "Questi dati vengono dal diario: correggili qui sopra e cambiano anche qui.",
+    "liveFixed": "Pisolino corretto: 1h 10, dalle 13:10 alle 14:20. Totale pisolini: 1h 55, 15 minuti in meno. Il riepilogo di Julien è aggiornato.",
+    "liveInit": "Pisolino riportato a 1h 25, dalle 13:10 alle 14:35. Totale pisolini: 2h 10.",
+    "correctDone": "Corretto: sveglia alle 14:20",
+    "correctTodo": "Correggi l’ora di fine: 14:20",
+    "tool": " strumento",
+    "tools": " strumenti",
+    "defaultSubject": "Richiesta",
+    "mailNote": "Il pulsante apre la tua app di posta con il messaggio già scritto. Puoi anche scrivere direttamente a {TO}.",
+    "secureNote": "Invio sicuro. Puoi anche usare la tua app di posta.",
+    "incomplete": "Compila tutti i campi e accetta il trattamento della tua richiesta.",
+    "sending": "Invio in corso…",
+    "failed": "Il messaggio non è stato inviato. Riprova oppure usa “Apri la mia app di posta”.",
+    "send": "Invia"
+  },
+  "skip": "Vai al contenuto"
+}
