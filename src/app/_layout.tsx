@@ -38,6 +38,7 @@ import { Manrope_800ExtraBold } from '@expo-google-fonts/manrope/800ExtraBold';
 import { DarkTheme, DefaultTheme, ThemeProvider as NavThemeProvider } from 'expo-router';
 import { JourneyGuard } from '@/components/JourneyGuard';
 import { PremiumGate } from '@/components/PremiumGate';
+import { TrialWatcher } from '@/features/trial/TrialWatcher';
 import { DemoBar } from '@/components/DemoBar';
 import { OfflinePill } from '@/components/OfflinePill';
 import { AppErrorBoundary } from '@/components/AppErrorBoundary';
@@ -275,6 +276,8 @@ export default function RootLayout() {
                   <SessionLoading />
                   {/* Premium strict : écran Premium par-dessus les écrans réservés (src/lib/premium/access.ts) */}
                   <PremiumGate />
+                  {/* Essai HOMI : événements jour 1/2/fin, rappels locaux (permission déjà accordée seulement) */}
+                  <TrialWatcher />
                   <JourneyGuard />
                   <DemoBar />
                   <OfflinePill />

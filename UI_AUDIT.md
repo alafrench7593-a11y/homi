@@ -45,3 +45,8 @@ Porte de fin (adaptée aux widgets) : rendu exécuté dans le vrai moteur expo-w
 Non vérifié : rendu SwiftUI réel sur iPhone/iPad (tailles réelles, troncatures, mode teinté iOS 18/26), photo « Mon histoire » réellement téléchargée — nécessite le build natif 17.
 ## 27/11/2026 — outils gratuits (relecture indépendante par sous-agent, page rendue)
 P1 corrigés : faute « vous le souhaites » (transformation tu→vous) ; résultat du test invisible sur mobile → barre d'état collante `aria-live` + ancre #resultat. P2 corrigés : seuil hors « Personne », doublons (siège auto, bodies, gigoteuse) et sections « si concerné » hors compteur (45 → 32), libellé dépression post-partum avec renvoi soignant, confirmation avant « Tout décocher », marge de l'encart. P3 : 14e semaine, seuils 40/60 « assez partagée », FAQ 44 px. Recheck 390 : état visible y=389, 0 débordement, 0 erreur ; aucune donnée envoyée (vérifié réseau).
+
+## 01/12/2026 — essai HOMI de 72 h (TrialStart, bandeau d'accueil, paywall de fin d'essai)
+Composants existants réutilisés : StepTitle/HeroArt/Cascade (TrialStart, même registre que l'ancienne étape Premium), `Banner` (bandeau), `PaywallWhite` en mode `expired` (formules, frise, conditions, liens). Jetons du thème seulement ; compte à rebours en chiffres tabulaires ; liens ≥ 44 pt.
+Porte de fin : tsc propre ; Jest ciblé vert (appTrial, i18n, hardcodedColors, premiumStrict, firstWin, paywall, onboarding, subscription…).
+Non vérifié : rendu réel (320 × 568, 390 × 844, texte 1,3, sombre) et `e2e/audit_ux.py` non relancés pour ces trois écrans ; e2e/onboarding_immersif.py adapté mais non exécuté ; achats sandbox et rappels sur iPhone réel.

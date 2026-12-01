@@ -66,14 +66,18 @@ function WhiteBody(props: PaywallViewProps) {
     setTimeout(props.onClose, 1300);
   };
 
+  // Fin de l'essai HOMI : titre et sous-titre dédiés, pas d'Aura ni de preuves (l'offre et les droits d'abord)
+  const expired = !!props.expired;
   const blocks: React.ReactNode[] = [
     // Variante « histoire » : titre plus compact, sous-titre seulement sur les grands écrans → les prix d'abord (iPhone SE compris)
-    <Text key="title" variant={props.storyMode ? 'heading' : 'title'} center accessibilityRole="header" style={NO_HYPHENS} testID="fw-pw-title">{tr(props.storyMode ? 'pw4.offers.title' : paywallTitleKey(need, variant))}</Text>,
-    props.storyMode && winH >= 700 ? <Text key="sub" center muted style={NO_HYPHENS} testID="fw-pw-sub">{tr('pw4.offers.sub')}</Text> : null,
+    <Text key="title" variant={props.storyMode ? 'heading' : 'title'} center accessibilityRole="header" style={NO_HYPHENS} testID="fw-pw-title">
+      {expired ? tr('apptrial.exp.title') : tr(props.storyMode ? 'pw4.offers.title' : paywallTitleKey(need, variant))}</Text>,
+    expired ? <Text key="sub" center muted style={NO_HYPHENS} testID="fw-pw-sub">{tr('apptrial.exp.sub')}</Text>
+      : props.storyMode && winH >= 700 ? <Text key="sub" center muted style={NO_HYPHENS} testID="fw-pw-sub">{tr('pw4.offers.sub')}</Text> : null,
     // Variante « histoire » : pas de message d'Aura ici (déjà vu en slide 1) → annuel et mensuel visibles dès l'arrivée
-    props.storyMode ? null : <AuraLine key="aura" need={need} onAsk={() => { setHelp(true); props.onHelp?.(); }} />,
+    props.storyMode || expired ? null : <AuraLine key="aura" need={need} onAsk={() => { setHelp(true); props.onHelp?.(); }} />,
     // Prix tout de suite sous le titre (24/11/2026 : visibles dès l'arrivée sur un écran de téléphone), puis l'aperçu
-    catalog === 'ready' ? <PlanList key="plans" cards={cards} selectedKey={selectedKey} onSelect={onSelect} annualFirst={!!props.storyMode} /> : <CatalogNotice key="plans" state={catalog} onRetry={props.onRetry} />,
+    catalog === 'ready' ? <PlanList key="plans" cards={cards} selectedKey={selectedKey} onSelect={onSelect} annualFirst={!!props.storyMode || expired} /> : <CatalogNotice key="plans" state={catalog} onRetry={props.onRetry} />,
     // aperçu du résultat : le même composant que dans la démo (la sieste à côté du dernier repas)
     <View key="preview" style={{ gap: spacing.sm }} testID="fw-pw-preview">
       {Demo && result ? (
@@ -89,8 +93,8 @@ function WhiteBody(props: PaywallViewProps) {
     // Vitrine : vraies captures de l'app (24/11/2026), puis preuves
     <PaywallShowcase key="showcase" />,
     // Variante « histoire » : note et histoire déjà vues sur les slides précédentes
-    TESTER_PROOF.enabled && !props.storyMode ? <TesterProof key="proof" /> : null,
-    FOUNDER_STORY.enabled && !props.storyMode ? (
+    TESTER_PROOF.enabled && !props.storyMode && !expired ? <TesterProof key="proof" /> : null,
+    FOUNDER_STORY.enabled && !props.storyMode && !expired ? (
       <Pressable key="origin" accessibilityRole="button" onPress={() => { setStory(true); props.onStory?.(); }} testID="fw-pw-story"
         style={{ minHeight: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: spacing.xs }}>
         <Text variant="small" center muted style={NO_HYPHENS}>{tr('fw.pw.origin')}</Text>
@@ -98,6 +102,7 @@ function WhiteBody(props: PaywallViewProps) {
       </Pressable>
     ) : null,
     card?.demo ? <Text key="demo" variant="caption" muted center testID="fw-pw-demo-grid">{tr('fw.pw.demoGrid')}</Text> : null,
+    expired ? <Text key="free" variant="caption" muted center style={NO_HYPHENS} testID="fw-pw-free">{tr('apptrial.exp.free')}</Text> : null,
     // Questions qui freinent l'achat + contact (24/11/2026)
     <PaywallFaq key="faq" />,
   ];
@@ -126,7 +131,7 @@ function WhiteBody(props: PaywallViewProps) {
             <Button label={card && catalog === 'ready' ? ctaFor(card.plan) : tr('fw.pw.webCta')} size="lg" full onPress={() => setWebInfo(true)} testID="fw-pw-cta" />
           </View>
         ) : (
-        <Button label={card && catalog === 'ready' ? ctaFor(card.plan, { needsAccount: props.needsAccount }) : tr('fw.pw.buyUnavailable')} size="lg" full
+        <Button label={card && catalog === 'ready' ? (expired ? tr('apptrial.exp.cta') : ctaFor(card.plan, { needsAccount: props.needsAccount })) : tr('fw.pw.buyUnavailable')} size="lg" full
           loading={phase === 'buying' || phase === 'restoring'} disabled={!buyable}
           onPress={props.onBuy} accessibilityHint={card ? termsFor(card.plan) : undefined} testID="fw-pw-cta" />
         )}
@@ -138,6 +143,15 @@ function WhiteBody(props: PaywallViewProps) {
           {props.webShowcase ? null : <LinkButton label={tr('fw.pw.restore')} onPress={props.onRestore} disabled={phase === 'buying' || phase === 'restoring' || catalog === 'unavailable'} testID="fw-pw-restore" />}
           <LinkButton label={tr('fw.pw.terms')} onPress={() => props.onLegal('terms')} testID="fw-pw-terms" />
           <LinkButton label={tr('fw.pw.privacy')} onPress={() => props.onLegal('privacy')} testID="fw-pw-privacy" />
+          {expired && props.onAccount ? (
+            <>
+              <LinkButton label={tr('apptrial.exp.manage')} onPress={() => props.onAccount!('manage')} testID="fw-pw-manage" />
+              <LinkButton label={tr('apptrial.exp.data')} onPress={() => props.onAccount!('data')} testID="fw-pw-data" />
+              <LinkButton label={tr('apptrial.exp.emergency')} onPress={() => props.onAccount!('emergency')} testID="fw-pw-emergency" />
+              <LinkButton label={tr('apptrial.exp.signOut')} onPress={() => props.onAccount!('signout')} testID="fw-pw-signout" />
+              <LinkButton label={tr('apptrial.exp.delete')} onPress={() => props.onAccount!('delete')} testID="fw-pw-delete" />
+            </>
+          ) : null}
         </View>
       </View>
 

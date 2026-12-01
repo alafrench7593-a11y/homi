@@ -205,24 +205,27 @@ def flow(b, w, h, scheme, main=False, premium_on=False):
         R['6_inviter_l_autre_parent_si_seul'] = pg.locator('[data-testid="onb-invite"]').count() >= 1 or other_adult
     shot(pg, '06b-revelation', tag)
     tid(pg, 'onb-reveal-next').click(); pg.wait_for_timeout(1200)
-    # ---------------------------------------------------------------- Premium
+    # ---------------------------------------------------------------- essai HOMI de 72 h (01/12/2026, remplace l'écran Premium)
     if not premium_on:
         if main:
-            R['premium_ecran'] = tid(pg, 'onb-premium').is_visible()
-            R['premium_voir_formules_visible'] = in_view(pg, tid(pg, 'onb-premium-see'))
-            R['premium_continuer_sans_visible'] = in_view(pg, tid(pg, 'onb-premium-skip'))
+            R['essai_ecran'] = tid(pg, 'onb-trial').is_visible()
+            R['essai_bouton_visible'] = in_view(pg, tid(pg, 'onb-trial-start'))
+            R['essai_sans_prix'] = not any(x in tid(pg, 'onb-trial').inner_text() for x in ('€', '/ mois', 'par an'))
             R['sauvegarde_onboarding_answers_v3'] = pg.evaluate("""() => Object.keys(localStorage).some((k) => { const v = localStorage.getItem(k) || ''; return v.includes('"onboarding_answers":{') && v.includes('"onboarding_version":3') && v.includes('"feeding":"breast"'); })""")
-        shot(pg, '07-premium', tag)
-        tid(pg, 'onb-premium-skip').click(); pg.wait_for_timeout(3000)
+        shot(pg, '07-essai', tag)
+        tid(pg, 'onb-trial-start').click(); pg.wait_for_timeout(3000)
         if main:
-            R['premium_continuer_ramene_accueil'] = '/onboarding' not in pg.url
-            R['visite_gardee_pour_plus_tard'] = pg.evaluate("""() => { const v = JSON.parse(localStorage.getItem('homi.tour') || '{}'); return Object.values((v.state || {}).byUser || {}).some((p) => p.status === 'offered'); }""")
+            # essai ouvert par le serveur (démo) : l'accueil est ouvert → visite proposée, ou accueil directement
+            R['essai_ouvre_la_suite'] = pg.locator('[data-testid="onb-tour"]').count() >= 1 or '/onboarding' not in pg.url
+            if pg.locator('[data-testid="onb-tour-later"]').count():
+                tid(pg, 'onb-tour-later').click(); pg.wait_for_timeout(2500)
             pg.goto(B + '/'); pg.wait_for_timeout(4000)
             R['termine_ne_revoit_pas_onboarding'] = '/onboarding' not in pg.url
+            R['essai_bandeau_accueil'] = pg.locator('[data-testid="home-trial-day1"]').count() >= 1
         ctx.close()
         return
     # ---------------------------------------------------------------- visite guidée proposée (après la révélation et Premium)
-    R[f'visite_{tag}_proposee'] = tid(pg, 'onb-tour').is_visible() and pg.locator('[data-testid="onb-premium"]').count() == 0
+    R[f'visite_{tag}_proposee'] = tid(pg, 'onb-tour').is_visible() and pg.locator('[data-testid="onb-trial"]').count() == 0
     R[f'visite_{tag}_faire_la_visite_visible'] = in_view(pg, tid(pg, 'onb-tour-start')) and 'Faire la visite (2 min)' in tid(pg, 'onb-tour-start').inner_text()
     R[f'visite_{tag}_plus_tard_visible'] = in_view(pg, tid(pg, 'onb-tour-later'))
     shot(pg, '08-visite-proposee', tag)

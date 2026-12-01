@@ -6,8 +6,9 @@
  *  2. la démo guidée par Aura (consigne courte prédéfinie, aucun appel IA) dans le VRAI composant de l'outil avec des
  *     données « Exemple » ; après l'action, le résultat reste affiché à sa place (plus d'écran « résultat ») et le
  *     bouton lié au besoin (« Utiliser ce suivi pour mon bébé ») ouvre l'offre.
- * Aucun compte demandé ici (le compte vient APRÈS le choix de la formule, juste avant le paiement). Progression gardée
- * sur l'appareil : fermeture et réouverture reprennent à la même étape.
+ * Aucun compte demandé avant le résultat. Essai HOMI (01/12/2026) : plus d'achat avant compte — le bouton du résultat
+ * mène à l'inscription, puis à l'onboarding qui ouvre les 3 jours offerts (sans carte). Progression gardée sur
+ * l'appareil : fermeture et réouverture reprennent à la même étape.
  * Mouvement : entrées en cascade courte, besoins révélés (`Reveal`) ; Réduire les animations → états finaux immédiats.
  */
 import React, { useEffect, useRef, useState } from 'react';
@@ -29,7 +30,7 @@ import { t as tr, type TKey } from '@/i18n';
 import { DEMOS } from './demos';
 import { AuraBubble } from './kit';
 import {
-  DEMO_OF, FLOW_STEPS, loadProgress, needsForMany, saveProgress, STAGE_PROFILE, STAGES, stepFor, toggleStage, USE_CTA,
+  DEMO_OF, FLOW_STEPS, loadProgress, needsForMany, saveProgress, STAGE_PROFILE, STAGES, stepFor, toggleStage, TOOL_ROUTE, USE_CTA,
   type DemoResult, type FirstWinProgress, type FlowStep, type LifeStage, type NeedId,
 } from './model';
 
@@ -162,7 +163,10 @@ export function FirstWinFlow({ initialStep, source = 'first_open' }: { initialSt
   ) : result && need ? (
     <Reveal visible appear testID="fw-use">
       <View style={{ gap: spacing.xxs }}>
-        <Button label={tr(USE_CTA[need])} size="lg" full icon="arrow-right" onPress={() => router.push('/start/offers')} testID="fw-see-offers" />
+        {/* Essai HOMI (01/12/2026) : plus d'achat avant compte. Le bouton mène à l'inscription, puis à l'onboarding qui
+            ouvre les 3 jours offerts ; l'outil essayé s'ouvre ensuite (openAfter). */}
+        <Button label={tr(USE_CTA[need])} size="lg" full icon="arrow-right" onPress={() => void toAccount()} testID="fw-see-offers" />
+        {!session ? <Text variant="caption" muted center testID="fw-trial-note">{tr('apptrial.fw.note')}</Text> : null}
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.sm }}>
           <Button label={tr('fw.result.replay')} variant="ghost" size="sm" onPress={() => void update({ demoDone: false, result: null })} testID="fw-replay" />
           {/* Famille d'exemple (décision de la propriétaire) : lien secondaire, sans compte */}
@@ -171,6 +175,15 @@ export function FirstWinFlow({ initialStep, source = 'first_open' }: { initialSt
       </View>
     </Reveal>
   ) : null;
+
+  async function toAccount() {
+    const demo = need ? DEMO_OF[need] : null;
+    await saveProgress({ awaitingAccount: false, openAfter: demo ? TOOL_ROUTE[demo] : null });
+    void track('account_required', { stage, need, source: 'trial' });
+    // Compte déjà connecté (sans accès) : l'écran de lancement décide (onboarding → essai, ou accueil)
+    if (session) router.replace('/');
+    else router.push('/auth/sign-up');
+  }
 
   const index = FLOW_STEPS.indexOf(step);
   return (

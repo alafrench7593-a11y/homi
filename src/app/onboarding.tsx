@@ -4,7 +4,8 @@
  *  3 enfants et grossesse (tout facultatif ; jumeaux : même date proposée) · 4 alimentation du nourrisson (seulement
  *  s'il y en a un) · 5 « Qu'aimerais-tu simplifier avec HOMI ? » · 6 ton tableau de bord personnalisé : aperçu calculé
  *  par le moteur réel (src/lib/personalization), accords, puis la RÉVÉLATION (opérations réelles + outils choisis et
- *  leurs raisons), l'écran Premium (sauté si déjà abonné·e) et la proposition de visite guidée.
+ *  leurs raisons), l'écran « TrialStart » (essai HOMI de 72 h ouvert par le serveur, sans paiement ; sauté si l'accès
+ *  est déjà ouvert) et la proposition de visite guidée.
  * Conservé de la v2 : ouverture (logo), prénom, création du foyer, de la grossesse et des enfants (createPregnancy /
  * createChild, sans doublon en cas de nouvel essai), parcours (planChange / runOps), accords (données de santé
  * obligatoires), brouillon local ET profil avec reprise (anciens brouillons v1/v2 repris à l'étape équivalente),
@@ -44,7 +45,9 @@ import { OpeningStep } from '@/features/onboarding/OpeningStep';
 import { DashboardPreview, FamilyStep, FeedingStep, HouseholdChoiceStep, PrioritiesStep, ProfileStep } from '@/features/onboarding/JourneySteps';
 import { ConsentsStep } from '@/features/onboarding/ConsentsStep';
 import { RevealStep, type RevealLine } from '@/features/onboarding/RevealStep';
-import { PremiumStep } from '@/features/onboarding/PremiumStep';
+import { TrialStart } from '@/features/trial/TrialStart';
+import { useAppTrial, useStartAppTrial } from '@/lib/data/hooks-trial';
+import { track } from '@/lib/analytics/events';
 import { InviteOtherParent } from '@/features/couple/CoupleKit';
 import { deferTourOffer, TourOfferStep, useScreenOpen, useTourAllowed } from '@/features/tour/TourEntry';
 import { tourDispatch } from '@/features/tour/store';
@@ -92,6 +95,14 @@ export default function Onboarding() {
   const [lines, setLines] = useState<RevealLine[]>([]);
   const [revealDone, setRevealDone] = useState(false);
   const finishing = useRef(false);
+  // Essai HOMI de 72 h (01/12/2026) : ouvert par le serveur à la fin de l'onboarding, sans paiement ni carte
+  const startAppTrial = useStartAppTrial();
+  const [trialAnswer, setTrialUi] = useState<'offer' | 'ineligible'>('offer');
+  // Essai déjà terminé pour ce compte (réinstallation, autre appareil) : l'écran honnête d'emblée
+  const trialPhase = useAppTrial().phase;
+  const trialUi = trialAnswer === 'ineligible' || trialPhase === 'expired' ? 'ineligible' : 'offer';
+  const [trialBusy, setTrialBusy] = useState(false);
+  const [trialError, setTrialError] = useState<string | null>(null);
   const compact = useCompactEntry();
   const win = useWindowDimensions();
   // Démonstration : la pastille « Démo » flotte en haut ; l'écran (sans en-tête) lui laisse sa place
@@ -187,11 +198,29 @@ export default function Onboarding() {
   // L'accueil doit être ouvert (Premium ou essai) : sinon la visite est gardée pour plus tard (carte de l'accueil)
   const tourAllowed = useTourAllowed();
   const homeOpen = useScreenOpen('/');
-  const afterPremium = () => {
-    if (tourAllowed && homeOpen) return setPhase('tour');
+  const afterPremium = (open = homeOpen) => {
+    if (tourAllowed && open) return setPhase('tour');
     if (tourAllowed) deferTourOffer();
     exit();
   };
+
+  /** « Commencer mes 3 jours gratuits » : le serveur ouvre l'essai (idempotent), puis la visite ou l'accueil. */
+  async function beginTrial() {
+    if (trialBusy) return;
+    setTrialBusy(true);
+    setTrialError(null);
+    try {
+      const out = await startAppTrial();
+      if (out.status === 'ineligible') { setTrialUi('ineligible'); return; }
+      haptic('success');
+      // 'started' | 'existing' | 'premium' : l'accueil est ouvert (droits relus par startAppTrial)
+      afterPremium(true);
+    } catch {
+      setTrialError(tr('apptrial.start.error'));
+    } finally {
+      setTrialBusy(false);
+    }
+  }
 
   function goNext() {
     if (step === 'profile' && !ja.profile.length) return setError(tr('o3.profile.required'));
@@ -285,6 +314,7 @@ export default function Onboarding() {
       await qc.invalidateQueries();
       haptic('success');
       setRevealDone(true);
+      void track('onboarding_completed');
     } catch (e) {
       finishing.current = false;
       // Message lisible (réseau, droits…) plutôt que le texte technique brut de l'erreur
@@ -323,12 +353,15 @@ export default function Onboarding() {
         onPress={() => { router.replace('/(tabs)'); tourDispatch({ type: 'start' }); }} />
       <Button label={tr('tour.later')} variant="secondary" size="lg" full testID="onb-tour-later" onPress={() => { deferTourOffer(); exit(); }} />
     </View>
-  ) : phase === 'premium' ? (
+  ) : phase === 'premium' && trialUi === 'ineligible' ? (
     <View style={{ gap: spacing.xs }}>
-      <Button label={tr('o2.prem.see')} size="lg" full icon="star" testID="onb-premium-see"
+      <Button label={tr('apptrial.used.plans')} size="lg" full icon="star" testID="onb-trial-plans"
         onPress={() => { if (tourAllowed) deferTourOffer(); router.replace('/(tabs)'); router.push({ pathname: '/premium', params: { from: 'onboarding' } } as never); }} />
-      <Button label={tr('o2.prem.skip')} variant="secondary" size="lg" full testID="onb-premium-skip" onPress={afterPremium} />
+      <Button label={tr('apptrial.used.later')} variant="secondary" size="lg" full testID="onb-trial-later" onPress={() => afterPremium()} />
     </View>
+  ) : phase === 'premium' ? (
+    <Button label={trialError ? tr('apptrial.start.retry') : tr('apptrial.start.cta')} size="lg" full loading={trialBusy} disabled={trialBusy}
+      onPress={() => void beginTrial()} testID="onb-trial-start" />
   ) : phase === 'reveal' ? (
     revealDone ? (
       <View style={{ gap: spacing.xs }}>
@@ -359,7 +392,6 @@ export default function Onboarding() {
 
   if (!hydrated) return <Screen footer={null} contentStyle={demoTop}><View style={{ flex: 1 }} /></Screen>;
 
-  const childName = children.find((c) => c.first_name.trim())?.first_name.trim() ?? null;
   const key = phase === 'flow' ? step : phase;
   return (
     <Screen footer={footer} contentStyle={demoTop}>
@@ -389,7 +421,7 @@ export default function Onboarding() {
         ) : phase === 'tour' ? (
           <TourOfferStep />
         ) : phase === 'premium' ? (
-          <PremiumStep features={plan.premium} childName={childName} />
+          <TrialStart state={trialUi} error={trialError} />
         ) : step === 'intro' ? (
           <OpeningStep compact={compact} />
         ) : step === 'profile' ? (

@@ -157,13 +157,12 @@ export async function clearProgress(): Promise<void> {
 }
 
 /**
- * Où reprendre à l'ouverture (écran de lancement), une fois connecté·e :
- *  - abonné·e (droits confirmés par le serveur) : jamais le parcours de vente (null) ;
- *  - compte créé pendant le paywall : retour au paywall, formule choisie présélectionnée.
+ * Où reprendre à l'ouverture (écran de lancement), une fois connecté·e.
+ * Essai HOMI (01/12/2026) : plus d'achat avant compte ni de paywall rouvert automatiquement après l'inscription — le
+ * nouveau compte passe par l'onboarding, qui ouvre l'essai de 72 h (start_app_trial). Un ancien état « compte attendu
+ * avant l'achat » (installations antérieures) est ignoré : jamais de fenêtre d'achat automatique.
  */
-export function resumeRoute(p: FirstWinProgress | null, o: { signedIn: boolean; premium: boolean | undefined }): string | null {
-  if (!p || !o.signedIn || o.premium !== false) return null;
-  if (p.awaitingAccount && p.plan) return '/start/offers?resume=1';
+export function resumeRoute(_p: FirstWinProgress | null, _o: { signedIn: boolean; premium: boolean | undefined }): string | null {
   return null;
 }
 

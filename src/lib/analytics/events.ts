@@ -19,9 +19,14 @@ export type EventName =
   // passe Paywall Designer (04/12/2026, migration 20261204000100) : abandon écran par écran, réponses, début d'achat
   | 'onboarding_step_viewed' | 'onboarding_answer' | 'purchase_started'
   // refonte du 21/11/2026 (migration 20261205000100) : démo commencée, histoire lue, aide d'Aura ouverte
-  | 'demo_started' | 'story_opened' | 'aura_help_opened';
+  | 'demo_started' | 'story_opened' | 'aura_help_opened'
+  // essai HOMI de 72 h ouvert par le serveur (start_app_trial) : fin d'onboarding, jours d'essai, fin, achat après l'essai
+  | 'onboarding_completed' | 'trial_started' | 'trial_day_1' | 'trial_day_2' | 'trial_expired'
+  | 'subscription_selected' | 'purchase_completed' | 'purchase_failed' | 'purchase_restored';
 export const EVENT_NAMES: EventName[] = ['onboarding_started', 'demo_completed', 'paywall_viewed', 'plan_selected', 'paywall_closed', 'account_required', 'purchase_outcome', 'trial_confirmed', 'reminder_set',
-  'onboarding_step_viewed', 'onboarding_answer', 'purchase_started', 'demo_started', 'story_opened', 'aura_help_opened'];
+  'onboarding_step_viewed', 'onboarding_answer', 'purchase_started', 'demo_started', 'story_opened', 'aura_help_opened',
+  'onboarding_completed', 'trial_started', 'trial_day_1', 'trial_day_2', 'trial_expired',
+  'subscription_selected', 'purchase_completed', 'purchase_failed', 'purchase_restored'];
 
 /** Seules propriétés acceptées. */
 export const ALLOWED_PROPS = ['stage', 'need', 'tier', 'period', 'variant', 'direction', 'trial', 'outcome', 'source', 'step'] as const;
