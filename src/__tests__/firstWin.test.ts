@@ -81,13 +81,14 @@ describe('A/B : assignation stable par installation', () => {
 
 describe('progression gardée à travers l’inscription', () => {
   beforeEach(() => AsyncStorage.clear());
-  it('besoin, résultat de démo et formule survivent ; reprise au paywall après le compte', async () => {
+  it('besoin, résultat de démo et formule survivent ; essai HOMI : jamais de paywall rouvert après le compte', async () => {
     await saveProgress({ stage: 'baby', need: 'feed_sleep', demoDone: true, result: { kind: 'sleepLog', itemKey: 'nap', at: NOW.toISOString() } });
     await saveProgress({ plan: { tier: 'premium', period: 'annual' }, awaitingAccount: true });
     const p = await loadProgress();
     expect(p).toMatchObject({ stage: 'baby', need: 'feed_sleep', demoDone: true, plan: { tier: 'premium', period: 'annual' }, awaitingAccount: true });
     expect(stepFor(p)).toBe('demo'); // refonte : le résultat reste sur l'écran de la démo
-    expect(resumeRoute(p, { signedIn: true, premium: false })).toBe('/start/offers?resume=1');
+    // 01/12/2026 : plus d'achat avant compte — l'onboarding ouvre l'essai, aucune fenêtre d'achat automatique
+    expect(resumeRoute(p, { signedIn: true, premium: false })).toBeNull();
   });
   it('abonné·e ou droits inconnus : jamais renvoyé·e vers le parcours de vente', () => {
     const p = { ...emptyProgress(), plan: { tier: 'premium' as const, period: 'monthly' as const }, awaitingAccount: true };

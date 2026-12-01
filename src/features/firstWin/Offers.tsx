@@ -1,8 +1,9 @@
 /**
  * Écran réel du paywall de conclusion (/start/offers) : données, achat, restauration, mesure.
  *  - Abonné·e (droits confirmés par le serveur) : jamais ce parcours (retour à l'accueil, accès intacts).
- *  - Pas de compte : le choix de la formule est gardé, puis inscription / connexion ; au retour, la même formule est
- *    présélectionnée (« Ton compte est prêt ») et l'achat part avec le compte (RevenueCat logIn fait).
+ *  - Pas de compte : le choix de la formule est gardé, puis inscription / connexion. Essai HOMI (01/12/2026) : plus de
+ *    retour automatique sur ce paywall après l'inscription (l'onboarding ouvre l'essai) ; /start/offers reste ouvert
+ *    comme paywall classique à qui le demande (liens existants intacts).
  *  - Issues : annulé, en attente d'approbation, en attente de confirmation du serveur, échec, confirmé ; restauration.
  *    Premium n'est ouvert que sur droits confirmés par le serveur (purchase() → « confirmed »).
  *  - Web : pas d'achat intégré ; la version web de démonstration utilise le faux magasin (grille signalée).
@@ -84,7 +85,9 @@ export function FirstWinOffers({ webShowcase = false }: { webShowcase?: boolean 
   }
 
   async function needAccount(to: '/auth/sign-up' | '/auth/sign-in') {
-    if (card) setP(await saveProgress({ plan: { tier: card.tier, period: card.period }, awaitingAccount: true }));
+    // Essai HOMI (01/12/2026) : jamais de fenêtre d'achat rouverte automatiquement après l'inscription (awaitingAccount
+    // reste faux) ; le nouveau compte passe par l'onboarding, qui ouvre l'essai. La formule choisie reste mémorisée.
+    if (card) setP(await saveProgress({ plan: { tier: card.tier, period: card.period }, awaitingAccount: false }));
     void track('account_required', { ...props, tier: card?.tier, period: card?.period });
     router.push(to);
   }

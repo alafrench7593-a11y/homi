@@ -19,6 +19,8 @@ import { backend } from '@/lib/backend';
 import { useAuth } from '@/lib/auth';
 import { useAccess } from '@/lib/data/hooks-access';
 import { gateFor } from '@/lib/premium/access';
+import { trialState } from '@/lib/premium/trial';
+import { TrialExpiredOffers } from '@/features/trial/TrialExpiredOffers';
 import { useBackendMode } from '@/lib/demoMode';
 import { useTheme } from '@/theme/ThemeProvider';
 import { t as tr } from '@/i18n';
@@ -45,6 +47,14 @@ export function PremiumGate() {
   const premium = q.data === true ? true : q.data === false || q.isError ? false : undefined;
   const decision = gateFor(pathname, premium, access.data ?? null, { visit: isDemo });
   if (decision === 'open') return null;
+  // Essai HOMI terminé (le serveur ne donne plus accès, un essai a existé) : paywall de fin d'essai, formules réelles
+  if (decision === 'locked' && trialState(access.data ?? null).phase === 'expired') {
+    return (
+      <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: th.colors.background }} testID="premium-gate" accessibilityViewIsModal>
+        <TrialExpiredOffers />
+      </View>
+    );
+  }
   return (
     <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: th.colors.background, paddingTop: topInset, paddingBottom: insets.bottom }}
       testID={decision === 'checking' ? 'premium-gate-checking' : 'premium-gate'} accessibilityViewIsModal>

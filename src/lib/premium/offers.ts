@@ -28,7 +28,12 @@ export const DEMO_OFFER_PRICES = { ai: 7.99, tool: 0.99 } as const;
 export interface AccessInfo {
   premium: boolean;
   ai: boolean;
+  /** Essai HOMI de 72 h (start_app_trial) : fin de l'essai pendant l'essai, sinon null. Décidé par le serveur. */
   trial_until: string | null;
+  /** Un essai HOMI a déjà existé pour ce compte (en cours ou terminé) ; absent : serveur antérieur à l'essai */
+  trial_used?: boolean;
+  /** Début de l'essai HOMI (horodatage serveur), ou null */
+  trial_started_at?: string | null;
   /** Verrouillage strict en vigueur (premium_policy) ; absent : strict */
   strict?: boolean;
   /**

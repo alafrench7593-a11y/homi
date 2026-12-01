@@ -30,6 +30,7 @@ import { useScreenScroll } from '@/components/screenChrome';
 import { TAB_SCREEN_INSET } from '@/components/Dock';
 import { Cascade } from '@/motion';
 import { DemoBanner } from '@/components/Family';
+import { TrialBanner } from '@/features/trial/TrialBanner';
 import { ProfileSwipe, ProfileSwitcher, SwipeExclude, useActiveProfileKey } from '@/components/ProfileSwitcher';
 import { ProfileStage } from '@/components/profileTransition';
 import { ErrorView } from '@/components/States';
@@ -242,6 +243,8 @@ export default function Home() {
       <ProfileSwitcher pager />
       {/* Coparent : Aura l'accueille une fois (raccourcis pour prendre le relais) */}
       {membership?.role === 'coparent' ? <SectionIntro section="joined" /> : null}
+      {/* Essai HOMI de 72 h : bandeau discret (jour 1, jour 2, fin proche) */}
+      <TrialBanner />
       {/* « Outils » : entrée fixe et évidente (aussi dans l'action centrale de la barre) */}
       <ToolsEntry />
       {/* Aura en une interaction depuis l'accueil */}

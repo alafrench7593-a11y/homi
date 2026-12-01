@@ -315,9 +315,12 @@ export function createDemoBackend(opts: { streamDelayMs?: number; remoteAssistan
   const grantActive = (ent: string) => T('entitlement_grants').some((g) => g.user_id === state.session?.userId && g.entitlement === ent && g.active && (!g.expires_at || Date.parse(g.expires_at) > Date.now()));
   function demoAccess(): AccessInfo {
     const premium = isPremium();
-    // plus de mois gratuit des outils depuis le 08/11/2026 (20261108000300_premium_strict.sql)
+    // plus de mois gratuit des outils depuis le 08/11/2026 (20261108000300_premium_strict.sql) ;
+    // essai HOMI de 72 h (miroir de my_access) : trial_until pendant l'essai seulement, trial_used, trial_started_at
+    const trial = appTrialRow(state.session?.userId);
     return {
-      premium, ai: grantActive(AI_ENTITLEMENT), trial_until: null, strict: !!opts.strictPremium,
+      premium, ai: grantActive(AI_ENTITLEMENT), trial_until: trial && appTrialActive(trial) ? String(trial.ends_at) : null,
+      trial_used: !!trial, trial_started_at: trial ? String(trial.started_at) : null, strict: !!opts.strictPremium,
       caregiver: T('household_members').some((m) => m.user_id === state.session?.userId && m.role === 'caregiver'),
       tools: PAID_TOOLS.map((k) => { const owned = grantActive(toolEntitlement(k)); return { key: k, product_id: toolProductId(k), owned, allowed: premium || owned }; }),
     };
@@ -348,10 +351,15 @@ export function createDemoBackend(opts: { streamDelayMs?: number; remoteAssistan
   };
   /** Tables versionnées (20261113000500_hors_ligne_versions.sql) : version posée par le serveur. */
   const VERSIONED = ['family_tasks', 'care_requests', 'shopping_items', 'household_stocks'];
+  /** Essai HOMI de 72 h (miroir de start_app_trial) : une ligne par compte, jamais réinitialisée. */
+  const appTrialRow = (user: unknown) => (user ? T('_app_trials').find((r) => r.user_id === user) ?? null : null);
+  const appTrialActive = (r: Row | null) => !!r && Date.now() < Date.parse(String(r.ends_at));
   const isPremium = () => {
     const s = T('subscriptions').find((r) => r.user_id === state.session?.userId);
     // Même règle que le serveur (_subscription_grants) : remboursé → rien ; échéance nulle → seulement promotionnel / à vie
     if (grants(s as never)) return true;
+    // Essai HOMI en cours (le sien seulement : l'essai d'un autre adulte n'est jamais partagé)
+    if (appTrialActive(appTrialRow(state.session?.userId))) return true;
     // Partage : l'abonné·e + UN seul autre adulte du foyer (miroir de _premium_of ; jamais pour une nounou)
     return premiumGiver() != null;
   };
@@ -511,6 +519,7 @@ export function createDemoBackend(opts: { streamDelayMs?: number; remoteAssistan
     T, me: () => state.session?.userId, nowIso, uuid,
     activeSub: (u) => { const s = T('subscriptions').find((r) => r.user_id === u); return grants(s as never) ? (s as Row) : null; },
     giver: () => premiumGiver(),
+    appTrial: (u) => appTrialActive(appTrialRow(u)),
   });
   // HOMI Aura : même déroulé que le serveur (runAura), crédits de démonstration, modèle simulé (aucune IA)
   const aura = createAuraDemo({ T, me: () => state.session?.userId, credits });
@@ -1390,6 +1399,25 @@ export function createDemoBackend(opts: { streamDelayMs?: number; remoteAssistan
     has_premium: () => isPremium(),
     // Offres du 07/11/2026 (miroir de my_access / has_tool) : essai, achats simulés de la démonstration
     my_access: () => demoAccess(),
+    /**
+     * Essai HOMI de 72 h (contrat de start_app_trial) : idempotent ; « premium » si un abonnement donne déjà accès ;
+     * « ineligible » après un essai terminé ou si le compte a déjà eu un abonnement ; crédits Aura offerts une fois.
+     */
+    start_app_trial: () => {
+      const me = uid();
+      const row = appTrialRow(me);
+      const out = (status: string, r: Row | null) => ({ status, started_at: r ? r.started_at : null, ends_at: r ? r.ends_at : null });
+      if (row) return out(appTrialActive(row) ? 'existing' : 'ineligible', row);
+      if (subActive(me) || premiumGiver()) return out('premium', null);
+      // démonstration : une ligne « none » est l'absence d'abonnement (miroir de demo_trial_used)
+      if (T('subscriptions').some((r) => r.user_id === me && r.status !== 'none')) return out('ineligible', null);
+      const started = Date.now();
+      const r: Row = { user_id: me, started_at: new Date(started).toISOString(), ends_at: new Date(started + 72 * 3_600_000).toISOString() };
+      T('_app_trials').push(r);
+      credits.grantAppTrial(me, String(r.ends_at));
+      persist();
+      return out('started', r);
+    },
     // Photo de profil : membres des foyers que je partage (moi compris), seulement ceux qui ont une photo
     member_avatars: () => {
       const me = state.session?.userId;
@@ -1417,7 +1445,13 @@ export function createDemoBackend(opts: { streamDelayMs?: number; remoteAssistan
     set_demo_grant: (a) => {
       // Démonstration uniquement (aucun paiement) : achat simulé d'un droit, ou fin d'essai simulée pour les tests
       const g = T('entitlement_grants');
-      if (a.end_trial === true) { (state.tables._access ??= [{}])[0].trial_until = new Date(Date.now() - 86400_000).toISOString(); return null; }
+      if (a.end_trial === true) {
+        (state.tables._access ??= [{}])[0].trial_until = new Date(Date.now() - 86400_000).toISOString();
+        // essai HOMI terminé (tests, revue) : la ligne reste (jamais de second essai), seule l'échéance passe
+        const tr0 = appTrialRow(state.session?.userId);
+        if (tr0) { tr0.ends_at = new Date(Date.now() - 60_000).toISOString(); persist(); }
+        return null;
+      }
       const ent = String(a.entitlement ?? '');
       if (!/^[A-Z0-9_]{3,64}$/.test(ent)) throw new BackendError(tr('l2.dm.forbidden'), '42501');
       const row = { user_id: uid(), entitlement: ent, product_id: a.product_id ?? null, store: 'test', active: a.active !== false,
