@@ -37,6 +37,12 @@ export const DIRECTIONS: Direction[] = ['W', 'A', 'B', 'C'];
 export interface PaywallViewProps {
   /** Variante « histoire » : les 3 slides sont passées, cette page est la 4e (titre des offres, histoire déjà lue) */
   storyMode?: boolean;
+  /**
+   * Fin de l'essai HOMI (01/12/2026) : titre et sous-titre de fin d'essai, annuel en tête, bouton « Continuer avec HOMI
+   * Premium », liens du compte (gérer l'abonnement, déconnexion, suppression, données, urgences) ; aucun message d'Aura.
+   */
+  expired?: boolean;
+  onAccount?: (to: 'manage' | 'signout' | 'delete' | 'data' | 'emergency') => void;
   /** « J'ai un code ambassadeur » : la fenêtre d'Apple vient d'être ouverte (rafraîchir les droits au retour) */
   onRedeemOpened?: () => void;
   direction: Direction;

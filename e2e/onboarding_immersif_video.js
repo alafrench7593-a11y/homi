@@ -68,7 +68,7 @@ async function drag(pg, dx) {
   await tid(pg, 'onb-finish').click();
   await tid(pg, 'onb-reveal-next').waitFor({ state: 'visible', timeout: 20000 }); await pg.waitForTimeout(2200);
   await tid(pg, 'onb-reveal-next').click(); await pg.waitForTimeout(2600);
-  await tid(pg, 'onb-premium-skip').click(); await pg.waitForTimeout(2500);
+  await tid(pg, 'onb-trial-start').click(); await pg.waitForTimeout(2500);
   const video = pg.video();
   await ctx.close(); await browser.close();
   const target = path.join(OUT, `parcours-onboarding-390x844-${dark ? 'sombre' : 'clair'}.webm`);

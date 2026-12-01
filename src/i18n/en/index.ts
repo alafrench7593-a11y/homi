@@ -132,3 +132,4 @@ export { auraVision } from './auraVision';
 export { motion } from './motion';
 export { widgets } from './widgets';
 export { live } from './live';
+export { apptrial } from './apptrial';

@@ -23,9 +23,13 @@ export interface CreditsCtx {
   activeSub: (user: string) => Row | null;
   /** Abonné·e qui ouvre Premium à la personne connectée (partage Premium ou Famille), ou null. */
   giver: () => string | null;
+  /** Essai HOMI de 72 h en cours pour cette personne (le sien seulement). */
+  appTrial?: (user: string) => boolean;
 }
 
 const MONTH = 30 * 86_400_000;
+/** Crédits Aura offerts à l'ouverture de l'essai HOMI (credit_settings « grant.app_trial », défaut du contrat). */
+export const APP_TRIAL_GRANT = 150;
 
 export function createCredits(c: CreditsCtx) {
   const { T } = c;
@@ -37,7 +41,22 @@ export function createCredits(c: CreditsCtx) {
     if (own) return { payer: me, tier: tierOfProduct(own.product_id) };
     const g = c.giver();
     const sub = g ? c.activeSub(g) : null;
-    return g && sub ? { payer: g, tier: tierOfProduct(sub.product_id) } : null;
+    if (g && sub) return { payer: g, tier: tierOfProduct(sub.product_id) };
+    // Essai HOMI : son propre compte de crédits (jamais celui d'un autre adulte)
+    return c.appTrial?.(me) ? { payer: me, tier: 'premium' } : null;
+  }
+
+  /**
+   * Essai HOMI : octroi UNIQUE de N crédits (réglage « grant.app_trial », défaut 150), idempotent par compte.
+   * Inscrit au grand livre comme un octroi (source app_trial), valable jusqu'à la fin de l'essai.
+   */
+  function grantAppTrial(payer: string, endsAt: string) {
+    const a = ensure(payer, 'premium');
+    if (T('credit_ledger').some((l) => l.account_id === a.id && l.meta?.source === 'app_trial')) return a;
+    const n = Number(settings().grants.app_trial ?? APP_TRIAL_GRANT);
+    if (n > 0) ledger(a, 'monthly_grant', n, 0, { meta: { source: 'app_trial' } });
+    Object.assign(a, { monthly_allowance: n, period_start: c.nowIso(), period_end: endsAt });
+    return a;
   }
 
   function ensure(payer: string, tier: 'premium' | 'family' | null): Row {
@@ -198,5 +217,5 @@ export function createCredits(c: CreditsCtx) {
     },
   };
 
-  return { rpcs, grant, spend, reserve, commit, release, status, settings };
+  return { rpcs, grant, grantAppTrial, spend, reserve, commit, release, status, settings };
 }
