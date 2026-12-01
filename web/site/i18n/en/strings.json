@@ -1,0 +1,68 @@
+{
+  "htmlLang": "en",
+  "ogLocale": "en_GB",
+  "home": "Home",
+  "crumbs": "Breadcrumb",
+  "faqTitle": "Frequently asked questions",
+  "exploreTitle": "Explore HOMI",
+  "shotAlt": "Real screen from the HOMI app: {name}",
+  "pages": {
+    "home": "Home",
+    "features": "Features",
+    "aura": "Aura",
+    "contact": "Contact",
+    "download": "Download HOMI",
+    "pricing": "Pricing",
+    "about": "About HOMI"
+  },
+  "features": {
+    "title": "HOMI features — {count} real tools for family life",
+    "desc": "Every tool in the HOMI app, from pregnancy to your child’s 10th birthday: sleep, bottles, breastfeeding, growth, parental hand-over, family organisation and more.",
+    "itemList": "HOMI features",
+    "stageAll": "All",
+    "stages": {
+      "ttc": "Trying for a baby",
+      "pregnancy": "Pregnancy",
+      "postpartum": "After the birth",
+      "baby": "Baby (0–2 years)",
+      "child": "Child",
+      "family": "The whole family"
+    },
+    "cam": "Real screen above",
+    "galleryAlt": "“{label}” screen in the HOMI app",
+    "extra": {
+      "accueil": [
+        "Dashboard",
+        "The whole family on one screen."
+      ],
+      "croissance": [
+        "Growth charts",
+        "Weight, height and WHO references as charts."
+      ],
+      "contractions": [
+        "Contraction timer",
+        "One tap at the start, one at the end: duration and interval are calculated."
+      ]
+    }
+  },
+  "js": {
+    "h": "h ",
+    "min": " min",
+    "relayFixed": "Updated from the log: the corrected nap (1h 10) is already in the summary.",
+    "relayInit": "These figures come from the log: correct them above and they change here.",
+    "liveFixed": "Nap corrected: 1h 10, from 13:10 to 14:20. Total naps: 1h 55, 15 minutes less. Julien’s summary is up to date.",
+    "liveInit": "Nap back to 1h 25, from 13:10 to 14:35. Total naps: 2h 10.",
+    "correctDone": "Corrected: woke up at 14:20",
+    "correctTodo": "Correct the end time: 14:20",
+    "tool": " tool",
+    "tools": " tools",
+    "defaultSubject": "Request",
+    "mailNote": "The button opens your email app with your message already written. You can also write directly to {TO}.",
+    "secureNote": "Secure sending. You can also use your email app.",
+    "incomplete": "Please fill in all fields and accept the processing of your request.",
+    "sending": "Sending…",
+    "failed": "Your message was not sent. Try again, or use “Open my email app”.",
+    "send": "Send"
+  },
+  "skip": "Skip to content"
+}

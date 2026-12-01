@@ -35,6 +35,7 @@ const version = (env.VERCEL_GIT_COMMIT_SHA || String(Date.now())).slice(0, 10);
 
 // 1) recherche d'outils : même catalogue et même moteur que l'application
 execFileSync(process.execPath, [path.join(root, 'scripts/web/bundle-search.mjs')], { stdio: 'inherit' });
+execFileSync(process.execPath, [path.join(root, 'scripts/web/bundle-catalog-i18n.mjs')], { stdio: 'inherit' });
 
 // 2) coquille de l'application : index.html → app.html (l'export n'est jamais servi sur « / »)
 const shellPath = path.join(dist, 'app.html');
@@ -55,7 +56,21 @@ const logo = readFileSync(path.join(root, 'assets/brand/homi-logo-mono.svg'), 'u
 // menu et pied de page communs (web/site/partials) : mêmes liens sur toutes les pages publiques
 const partial = (n) => readFileSync(path.join(site, 'partials', n), 'utf8');
 let toolCount = 0;
+// langues du site (mêmes que l'application) : pages clés traduites sous /en, /de, /es, /it (section 4 bis)
+const LANGS = (env.SITE_LANGS || 'en,de,es,it').split(',');
+const LANG_NAMES = { fr: 'Français', en: 'English', de: 'Deutsch', es: 'Español', it: 'Italiano' };
+const KEY_PAGES = { home: ['/', ''], features: ['/fonctionnalites', '/features'], aura: ['/aura', '/aura'], contact: ['/contact', '/contact'],
+  download: ['/telecharger', '/download'], pricing: ['/tarifs', '/pricing'], about: ['/a-propos', '/about'] };
+const urlOf = (key, lang) => (lang === 'fr' ? KEY_PAGES[key][0] : `/${lang}${KEY_PAGES[key][1]}`);
+const hreflangTags = (key) => [...['fr', ...LANGS].map((l) => `<link rel="alternate" hreflang="${l}" href="${siteUrl}${urlOf(key, l)}">`),
+  `<link rel="alternate" hreflang="x-default" href="${siteUrl}${urlOf(key, 'fr')}">`].join('\n');
+// sélecteur de langue (pied de page) : page équivalente si elle existe, sinon accueil de la langue
+const langSwitch = (key, cur) => `<nav class="foot-langs" aria-label="Langue · Language">${['fr', ...LANGS].map((l) => {
+  const href = key ? urlOf(key, l) : urlOf('home', l);
+  return l === cur ? `<span aria-current="page" lang="${l}">${LANG_NAMES[l]}</span>` : `<a href="${href}" lang="${l}" hreflang="${l}">${LANG_NAMES[l]}</a>`;
+}).join('')}</nav>`;
 const withChrome = (h) => h.replace('<!--HOMI_MENU-->', partial('menu.html')).replace('<!--HOMI_FOOTER-->', partial('footer.html'))
+  .replace('{{LANG_SWITCH}}', langSwitch(null, 'fr'))
   .replaceAll('{{LOGO}}', logo).replaceAll('{{TOOL_COUNT}}', String(toolCount || 120));
 {
   const req0 = createRequire(import.meta.url);
@@ -376,8 +391,94 @@ for (const f of ['homi-logo-noir-sur-blanc-1024.png', 'homi-icone-blanc-sur-noir
 const legal = readdirSync(path.join(root, 'legal-site')).filter((d) => statSync(path.join(root, 'legal-site', d)).isDirectory());
 for (const d of legal) cpSync(path.join(root, 'legal-site', d), path.join(dist, d), { recursive: true });
 
+// 4 bis) pages clés traduites (/en, /de, /es, /it) : textes dans web/site/i18n/<langue>/ ; catalogue des outils dans la
+// langue, issu des dictionnaires de l'application (web/site/.build/catalog-<langue>.json, scripts/web/bundle-catalog-i18n.mjs).
+// Blog, univers et outils gratuits restent en français. Pages françaises équivalentes : balises hreflang + sélecteur.
+const i18nPaths = [];
+{
+  const APPSTORE = 'https://apps.apple.com/app/homi-foyer-famille/id6834794892';
+  const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const json = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+  // pages françaises équivalentes : hreflang + sélecteur pointant vers la même page
+  for (const key of Object.keys(KEY_PAGES)) {
+    const f = path.join(dist, urlOf(key, 'fr'), 'index.html');
+    if (!existsSync(f)) continue;
+    writeFileSync(f, readFileSync(f, 'utf8').replace('</head>', `${hreflangTags(key)}\n</head>`).replace(langSwitch(null, 'fr'), langSwitch(key, 'fr')));
+  }
+  const SHOT = { kid_sleep: 'sommeil', baby_bottle: 'biberon', baby_bottle_timer: 'journee-biberons', baby_breastfeed: 'allaitement', kid_grow: 'developpement',
+    baby_foods: 'diversification', journal: 'journal', baby_diaper: 'couches', family_calendar: 'agenda', family_nights: 'relais-nuit',
+    mental_load: 'charge-mentale', family_tasks: 'taches', community: 'communaute', summary: 'resume' };
+  const hubTpl = readFileSync(path.join(site, 'hub.html'), 'utf8');
+  for (const lang of LANGS) {
+    const dir = path.join(site, 'i18n', lang);
+    const S = JSON.parse(readFileSync(path.join(dir, 'strings.json'), 'utf8'));
+    const tools = JSON.parse(readFileSync(path.join(site, '.build', `catalog-${lang}.json`), 'utf8'));
+    const P = `/${lang}`;
+    const fill = (h, key) => h.replace('<!--HOMI_MENU-->', readFileSync(path.join(dir, 'menu.html'), 'utf8'))
+      .replace('<!--HOMI_FOOTER-->', readFileSync(path.join(dir, 'footer.html'), 'utf8'))
+      .replace('{{LANG_SWITCH}}', langSwitch(key, lang)).replace('{{HREFLANG}}', hreflangTags(key)).replace('{{I18N}}', () => json(S.js))
+      .replaceAll('{{LOGO}}', logo).replaceAll('{{P}}', P).replaceAll('{{LANG}}', lang).replaceAll('{{APPSTORE}}', APPSTORE)
+      .replaceAll('{{SITE_URL}}', siteUrl).replaceAll('{{ROBOTS}}', robotsPublic).replaceAll('{{VERSION}}', version)
+      .replaceAll('{{TOOL_COUNT}}', String(tools.length)).replaceAll('{{OG_LOCALE}}', S.ogLocale).replaceAll('{{HTML_LANG}}', S.htmlLang);
+    const write = (key, html) => {
+      const rel = urlOf(key, lang);
+      if (/\{\{[A-Z_]+\}\}/.test(html)) throw new Error(`${rel} : texte de remplacement oublié ${html.match(/\{\{[A-Z_]+\}\}/)[0]}`);
+      mkdirSync(path.join(dist, rel), { recursive: true }); writeFileSync(path.join(dist, rel, 'index.html'), html); i18nPaths.push(rel);
+    };
+    const crumbs = (key) => ({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: S.home, item: `${siteUrl}${P}` },
+      { '@type': 'ListItem', position: 2, name: S.pages[key], item: `${siteUrl}${urlOf(key, lang)}` }] });
+    // accueil
+    const names = [...new Set(tools.map((t) => t.label))].slice(0, 28).map((n) => `<span>${esc(n)}</span>`).join('');
+    write('home', fill(readFileSync(path.join(dir, 'index.html'), 'utf8').replace('{{MARQUEE}}', names + names), 'home'));
+    // fonctionnalités
+    const byId = new Map(tools.map((t) => [t.id, t]));
+    const F = S.features;
+    const gallery = [['accueil', ...F.extra.accueil, null], ...Object.entries(SHOT).filter(([id]) => byId.has(id)).map(([id, f]) => [f, byId.get(id).label, byId.get(id).sub, `/outil/${id}`]),
+      ['croissance', ...F.extra.croissance, null], ['contractions', ...F.extra.contractions, null]];
+    const galleryHtml = gallery.map(([f, label, sub, href], i) => `<li><figure><span class="shot"><img src="/site/screens/${f}.webp" alt="${esc(F.galleryAlt.replace('{label}', label))}" width="390" height="810" ${i > 2 ? 'loading="lazy" ' : ''}decoding="async"></span><figcaption>${href ? `<a href="${href}">${esc(label)}</a>` : esc(label)}<span>${esc(sub)}</span></figcaption></figure></li>`).join('');
+    const stagesHtml = `<button type="button" data-stage="all" aria-pressed="true">${esc(F.stageAll)}</button>` + Object.entries(F.stages).map(([k, t]) => `<button type="button" data-stage="${k}" aria-pressed="false">${esc(t)}</button>`).join('');
+    const groups = new Map();
+    for (const t of tools) { if (!groups.has(t.categoryTitle)) groups.set(t.categoryTitle, []); groups.get(t.categoryTitle).push(t); }
+    const catsHtml = [...groups.entries()].map(([title, list], i) => `<section class="feat-cat" aria-labelledby="fc-${i}"><h3 id="fc-${i}">${esc(title)} <span class="muted">· ${list.length}</span></h3><ul class="feat-list" role="list">${
+      list.map((t) => `<li class="feat-item" data-id="${esc(t.id)}" data-stages="${t.stages.join(' ')}"><a href="/outil/${esc(t.id)}"><b>${esc(t.label)}</b><span>${esc(t.sub)}</span>${SHOT[t.id] ? `<em class="feat-cam">${esc(F.cam)}</em>` : ''}</a></li>`).join('')}</ul></section>`).join('\n');
+    const featLd = { '@context': 'https://schema.org', '@graph': [crumbs('features'), { '@type': 'ItemList', name: F.itemList, numberOfItems: tools.length, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.label, description: t.sub })) }] };
+    write('features', fill(readFileSync(path.join(dir, 'features.html'), 'utf8').replaceAll('{{COUNT}}', String(tools.length)).replace('{{GALLERY}}', () => galleryHtml)
+      .replace('{{STAGES}}', () => stagesHtml).replace('{{CATEGORIES}}', () => catsHtml).replace('{{JSONLD}}', () => json(featLd)), 'features'));
+    // Aura (FAQ balisée depuis la page)
+    const auraSrc = readFileSync(path.join(dir, 'aura.html'), 'utf8');
+    const faq = [...auraSrc.matchAll(/<summary>([^<]+)<\/summary><p>([^<]+)<\/p>/g)].map(([, q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }));
+    write('aura', fill(auraSrc.replace('{{JSONLD}}', () => json({ '@context': 'https://schema.org', '@graph': [crumbs('aura'), { '@type': 'FAQPage', mainEntity: faq }] })), 'aura'));
+    // contact
+    write('contact', fill(readFileSync(path.join(dir, 'contact.html'), 'utf8').replace('{{CONTACT_ENDPOINT}}', (env.CONTACT_ENDPOINT || '').trim())
+      .replace('{{JSONLD}}', () => json({ '@context': 'https://schema.org', '@graph': [crumbs('contact'), { '@type': 'ContactPage', name: S.pages.contact, url: `${siteUrl}${urlOf('contact', lang)}` }] })), 'contact'));
+    // télécharger, tarifs, à propos (même gabarit que les pages piliers)
+    const { HUBS } = await import(path.join(dir, 'hubs.mjs'));
+    for (const h of HUBS) {
+      const url = `${siteUrl}${urlOf(h.key, lang)}`;
+      const ld = { '@context': 'https://schema.org', '@graph': [crumbs(h.key), { '@type': 'WebPage', name: h.name, url, description: h.desc, inLanguage: S.htmlLang },
+        { '@type': 'FAQPage', mainEntity: h.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+      const others = [...HUBS.filter((o) => o.key !== h.key).map((o) => [o.name, urlOf(o.key, lang)]), [S.pages.features, urlOf('features', lang)], [S.pages.aura, urlOf('aura', lang)], [S.pages.contact, urlOf('contact', lang)]];
+      const content = `<section class="chapter" aria-labelledby="t-hub"><div class="wrap aura-hero"><div>`
+        + `<nav class="crumbs" aria-label="${esc(S.crumbs)}"><a href="${P}">${esc(S.home)}</a> <span aria-hidden="true">›</span> <span>${esc(h.name)}</span></nav>`
+        + `<p class="eyebrow">${esc(h.eyebrow)}</p><h1 id="t-hub" class="display lines"><span class="line"><span>${esc(h.h1[0])}</span></span> <span class="line line-soft"><span>${esc(h.h1[1])}</span></span></h1>`
+        + `<p class="lead">${esc(h.lead)}</p><div class="cta-row">${h.cta.map(([l, u], i) => `<a class="btn ${i ? 'btn-secondary' : 'btn-primary'} btn-lg" href="${u}"${u.startsWith('http') ? ' rel="noopener"' : ''}>${esc(l)}</a>`).join('')}</div></div>`
+        + `<img class="aura-shot" src="/site/screens/${h.shot}.webp" alt="${esc(S.shotAlt.replace('{name}', h.name))}" width="390" height="810" loading="eager" decoding="async"></div></section>`
+        + (h.extra || '')
+        + `<section class="chapter tight"><div class="wrap"><div class="aura-grid">${h.sections.map(([t, l]) => `<article class="card aura-item"><h2 class="h3">${esc(t)}</h2><ul class="aura-list">${l.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div></div></section>`
+        + `<section class="chapter tight" aria-labelledby="t-faq"><div class="wrap narrow"><h2 id="t-faq" class="h2">${esc(S.faqTitle)}</h2>${h.faq.map(([q, a]) => `<details class="card aura-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`
+        + `<nav class="chapter tight" aria-label="${esc(S.exploreTitle)}"><div class="wrap"><h2 class="h2">${esc(S.exploreTitle)}</h2><div class="aura-grid">${others.map(([n, u]) => `<a class="card aura-item hub-link" href="${u}"><strong>${esc(n)}</strong></a>`).join('')}</div></div></nav>`;
+      const page = hubTpl.replace('<html lang="fr"', `<html lang="${S.htmlLang}"`).replace('Aller au contenu', esc(S.skip))
+        .replace('</head>', `{{HREFLANG}}\n<meta property="og:locale" content="{{OG_LOCALE}}">\n</head>`)
+        .replace('{{TITLE}}', () => esc(h.title)).replaceAll('{{DESC}}', () => esc(h.desc)).replaceAll('{{NAME}}', () => esc(h.name)).replaceAll('{{CANONICAL}}', url)
+        .replace('{{JSONLD}}', () => json(ld)).replace('{{CONTENT}}', () => content);
+      write(h.key, fill(page, h.key));
+    }
+  }
+  console.log(`pages traduites : ${i18nPaths.length} (${LANGS.join(', ')})`);
+}
+
 // 5) robots.txt et sitemap : seulement les pages publiques
-const pub = ['/', ...hubPaths, '/aura', '/fonctionnalites', '/ambassadeurs', '/contact', ...legal.map((d) => `/${d}`), ...blogPaths];
+const pub = ['/', ...hubPaths, '/aura', '/fonctionnalites', '/ambassadeurs', '/contact', ...legal.map((d) => `/${d}`), ...blogPaths, ...i18nPaths];
 writeFileSync(path.join(dist, 'robots.txt'), production
   ? `User-agent: *\nAllow: /\nDisallow: /app\nDisallow: /auth/\nDisallow: /admin\nDisallow: /ambassadors/dashboard\nDisallow: /r/\nDisallow: /demo\nSitemap: ${siteUrl}/sitemap.xml\n`
   : 'User-agent: *\nDisallow: /\n');

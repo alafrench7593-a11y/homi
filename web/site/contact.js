@@ -10,9 +10,10 @@
   var mail = f.querySelector('[data-mail]');
   var note = f.querySelector('[data-mode-note]');
   var TO = 'homixyz@gmail.com';
+  var L = {}; try { var li = document.getElementById('homi-i18n'); if (li) L = JSON.parse(li.textContent) || {}; } catch (e) { L = {}; }
   function val(n) { return (f.elements[n] && f.elements[n].value || '').trim(); }
   function mailto() {
-    var subject = '[' + val('category') + '] ' + (val('subject') || 'Demande');
+    var subject = '[' + val('category') + '] ' + (val('subject') || L.defaultSubject || 'Demande');
     var body = val('message') + '\n\n— ' + (val('name') || '') + (val('email') ? ' <' + val('email') + '>' : '');
     return 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
@@ -20,21 +21,21 @@
   f.addEventListener('input', sync); f.addEventListener('change', sync); sync();
   if (!live) {
     f.querySelector('[type="submit"]').hidden = true;
-    note.textContent = 'Le bouton ouvre votre messagerie avec votre message déjà rédigé. Vous pouvez aussi écrire directement à ' + TO + '.';
+    note.textContent = L.mailNote ? L.mailNote.replace('{TO}', TO) : 'Le bouton ouvre votre messagerie avec votre message déjà rédigé. Vous pouvez aussi écrire directement à ' + TO + '.';
     f.addEventListener('submit', function (e) { e.preventDefault(); location.href = mailto(); });
     return;
   }
-  note.textContent = 'Envoi sécurisé. Vous pouvez aussi utiliser votre messagerie.';
+  note.textContent = L.secureNote || 'Envoi sécurisé. Vous pouvez aussi utiliser votre messagerie.';
   f.addEventListener('submit', function (e) {
     e.preventDefault(); err.hidden = true;
-    if (!f.checkValidity()) { err.textContent = 'Complétez les champs et acceptez le traitement de votre demande.'; err.hidden = false; return; }
-    var btn = f.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = 'Envoi…';
+    if (!f.checkValidity()) { err.textContent = L.incomplete || 'Complétez les champs et acceptez le traitement de votre demande.'; err.hidden = false; return; }
+    var btn = f.querySelector('[type="submit"]'); btn.disabled = true; btn.textContent = L.sending || 'Envoi…';
     fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
       category: val('category'), name: val('name'), email: val('email'), subject: val('subject'), message: val('message'),
       website: val('website'), consent: f.elements.consent.checked }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error || 'send'); }); })
       .then(function () { f.hidden = true; done.hidden = false; done.focus(); })
-      .catch(function () { err.textContent = 'Le message n’est pas parti. Réessayez, ou utilisez « Ouvrir ma messagerie ».'; err.hidden = false; })
-      .then(function () { btn.disabled = false; btn.textContent = 'Envoyer'; });
+      .catch(function () { err.textContent = L.failed || 'Le message n’est pas parti. Réessayez, ou utilisez « Ouvrir ma messagerie ».'; err.hidden = false; })
+      .then(function () { btn.disabled = false; btn.textContent = L.send || 'Envoyer'; });
   });
 })();
