@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-itunes-app" content="app-id=6834794892">
+<title>Alle HOMI-Funktionen — {{COUNT}} Tools für das Familienleben</title>
+<meta name="description" content="Die {{COUNT}} echten Tools von HOMI, von der Verhütung bis zum 10. Geburtstag deines Kindes: Schlaf, Fläschchen, Stillen, Schwangerschaft, Wachstum, Impfungen, Übergabe zwischen Eltern, Mental Load und Haushaltsorganisation.">
+<meta name="robots" content="{{ROBOTS}}">
+<link rel="canonical" href="{{SITE_URL}}{{P}}/features">
+{{HREFLANG}}
+<meta property="og:title" content="Alle HOMI-Funktionen">
+<meta property="og:description" content="{{COUNT}} echte Tools für das ganze Familienleben, mit echten Bildschirmen der App.">
+<meta property="og:locale" content="{{OG_LOCALE}}">
+<meta property="og:image" content="{{SITE_URL}}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preload" href="/site/fonts/Manrope_800ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site/site.css?v={{VERSION}}">
+<link rel="stylesheet" href="/site/fonctionnalites.css?v={{VERSION}}">
+<script type="application/ld+json">{{JSONLD}}</script>
+<script type="application/json" id="homi-i18n">{{I18N}}</script>
+</head>
+<body>
+<div class="pearl" aria-hidden="true"><span class="orb orb-a" data-depth="0.18"></span><span class="orb orb-b" data-depth="-0.12"></span></div>
+<a class="skip" href="#catalogue">Zum Katalog springen</a>
+<!--HOMI_MENU-->
+
+<main>
+  <section class="chapter feat-hero" aria-labelledby="t-feat">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Brotkrumennavigation"><a href="{{P}}">Startseite</a> <span aria-hidden="true">›</span> <span>Funktionen</span></nav>
+      <p class="eyebrow">Funktionen</p>
+      <h1 id="t-feat" class="display lines"><span class="line"><span>{{COUNT}} Tools.</span></span> <span class="line line-soft"><span>Eine Familie.</span></span></h1>
+      <p class="lead">Jedes Tool hier gibt es wirklich in der App. Suche in deinen eigenen Worten oder filtere nach Lebensphase.</p>
+    </div>
+  </section>
+
+  <section id="ecrans" class="chapter" aria-labelledby="t-ecrans">
+    <div class="wrap">
+      <h2 id="t-ecrans" class="display"><span>Die echten Bildschirme.</span></h2>
+      <p class="muted">Screenshots der App (Webversion, auf Französisch) mit einer fiktiven Familie. Keine generierten Bilder.</p>
+      <ul class="feat-gallery" role="list">{{GALLERY}}</ul>
+    </div>
+  </section>
+
+  <section id="catalogue" class="chapter" aria-labelledby="t-cat">
+    <div class="wrap">
+      <h2 id="t-cat" class="display"><span>Der komplette Katalog.</span></h2>
+      <div class="feat-tools card">
+        <label class="feat-search"><span class="sr-only">Nach einem Tool suchen</span>
+          <input id="feat-q" type="search" placeholder="Z. B.: Schlaf, Fläschchen, Impfungen" autocomplete="off" enterkeyhint="search"></label>
+        <div class="feat-chips" role="group" aria-label="Lebensphase">{{STAGES}}</div>
+        <p id="feat-count" class="fine muted" aria-live="polite"></p>
+      </div>
+      {{CATEGORIES}}
+      <p id="feat-none" class="muted" hidden>Kein passendes Tool. Versuche ein anderes Wort.</p>
+    </div>
+  </section>
+
+  <section class="chapter" aria-labelledby="t-end">
+    <div class="wrap narrow center">
+      <h2 id="t-end" class="display"><span>Bereit zum Ausprobieren?</span></h2>
+      <div class="cta-row"><a class="btn btn-primary btn-lg" href="{{APPSTORE}}" data-cta="feat-end-appstore" rel="noopener">Im App Store laden</a><a class="btn btn-secondary btn-lg" href="/app" data-cta="feat-end-app">HOMI öffnen</a></div>
+    </div>
+  </section>
+</main>
+
+<!--HOMI_FOOTER-->
+<script src="/site/site.js?v={{VERSION}}" defer></script>
+<script src="/site/fonctionnalites.js?v={{VERSION}}" defer></script>
+</body>
+</html>

@@ -144,3 +144,4 @@ Règles : AGENTS.md. Détail : `docs/AUDIT_LANCEMENT_2026-11-23.md`, tutos : `do
 - 29/11/2026 : captures d'examen App Store (abonnements, packs de crédits) générées depuis la version web en démo, 1290 × 2796, dans docs/app-store/captures-review/.
 - 29/11/2026 : version 1.0.1 (ordre de la propriétaire) : build iOS de production lancé sur EAS avec envoi automatique vers App Store Connect, pour joindre les 4 abonnements et les 3 packs à l'examen.
 - 29/11/2026 : build iOS 18 (1.0.1) terminé et envoyé ; la propriétaire a soumis la 1.0.1 à l'examen Apple avec les achats intégrés (6 éléments annoncés par Apple, liste à vérifier).
+- 01/12/2026 : site multilingue — 7 pages clés en anglais, allemand, espagnol et italien (28 pages), catalogue des 121 outils traduit depuis les dictionnaires de l'app, hreflang et sélecteur de langue ; mise en production sur ordre de la propriétaire.
