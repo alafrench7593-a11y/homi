@@ -353,3 +353,44 @@ l'avant). Captures : `scratchpad/paywall2/avant/` et `scratchpad/paywall2/apres/
 - **Pas d'offre de sortie** (décision de la propriétaire, 21/11/2026) : la croix ferme directement.
 - **Mesure** : `demo_started`, `story_opened`, `aura_help_opened` — migration `20261205000100` à déployer AVANT la
   diffusion (la table `analytics_events` n'existe pas encore en production : migrations 20261203/20261204 non appliquées).
+
+## Essai HOMI de 72 h sans carte — serveur (01/12/2026)
+
+Migration `supabase/migrations/20261217000100_app_trial.sql` — **NON APPLIQUÉE en production**. À déployer APRÈS
+20261203000100, 20261204000100 et 20261205000100 (analytics), AVANT la version de l'application qui appelle
+`start_app_trial()`. Test : `supabase/tests/sql/98zy_app_trial.sql` (exécuté sur PostgreSQL 16 éphémère via
+`supabase/tests/run-local.sh` : 2 939 vérifications réussies, 0 échec, dont 44 pour l'essai).
+
+**Contrat serveur ↔ application**
+
+| Élément | Comportement |
+|---|---|
+| `start_app_trial()` (authenticated) | Idempotente, verrou par compte (`pg_advisory_xact_lock`). Retour `{ status, started_at, ends_at }`, horodatages du serveur, `ends_at = started_at + 72 h`. |
+| `status = 'started'` | Première ouverture : ligne créée, crédits octroyés. |
+| `status = 'existing'` | Essai déjà en cours : mêmes dates (réinstallation, reconnexion, autre appareil). |
+| `status = 'ineligible'` | Essai déjà terminé, OU ligne dans `subscriptions` (quel que soit son statut), OU empreinte d'un compte supprimé avec la même adresse. |
+| `status = 'premium'` | Un abonnement donne déjà accès (le sien, celui du co-parent partagé, ou Famille). |
+| `has_premium()` / `_premium_of()` | Vrais pendant l'essai (`now() < ends_at`) pour la personne elle-même ; donc écritures protégées (`_require_premium_write`), limites et outils payants ouverts. L'essai d'un autre adulte ne se propage jamais (les règles co-parent / Famille ne lisent que `subscriptions`). |
+| `my_access()` | `trial_until` = `ends_at` pendant l'essai, sinon null ; `trial_used` (un essai a existé) ; `trial_started_at`. `tier` reste null sans abonnement (jamais déduit de l'essai). |
+| Crédits Aura | Octroi unique à l'ouverture : `credit_settings['grant.app_trial']` (150 par défaut), via `_credit_open_period` (grand livre, clé `app_trial:<uid>`, drapeau `access_trials.credits_granted`). Période du compte = durée de l'essai. `_credit_payer_of` renvoie la personne en essai comme son propre payeur **en dernier recours** (après tout abonnement) : sans cela `credits_reserve` répondrait `premium_required`. Après l'échéance, le solde restant n'est plus utilisable. |
+| Analytics | Contrainte `analytics_events_name_check` étendue : `onboarding_completed`, `trial_started`, `trial_day_1`, `trial_day_2`, `trial_expired`, `subscription_selected`, `purchase_completed`, `purchase_failed`, `purchase_restored` (en plus des 15 existants). Si la table n'existe pas encore, le bloc ne fait rien : il faut alors le réappliquer après 20261203/04/05 (elles redéfinissent la contrainte sans ces noms). |
+
+**Données et confidentialité**
+
+- `access_trials` (une ligne par compte, clé primaire `user_id`, `on delete cascade`) : lecture de sa ligne seulement,
+  aucune écriture client (insert / update / delete refusés), jamais réinitialisée. Exportée dans « Exporter mes
+  données » (rubrique `app_trial`).
+- `access_trial_fingerprints` : **une seule colonne**, `sha256(lower(trim(e-mail)))`, écrite à l'ouverture de l'essai,
+  conservée après la suppression du compte pour refuser un second essai à un compte recréé avec la même adresse.
+  Aucune politique RLS, aucun droit client. Le condensé n'est pas réversible mais reste une donnée pseudonyme (une
+  adresse connue peut être testée) : base légale « intérêt légitime — prévention de l'abus de l'essai gratuit », à
+  mentionner dans la politique de confidentialité. Pas de durée de conservation automatique (à décider).
+- Limites connues : alias d'adresse (`+tag`, points Gmail) et comptes sans e-mail ne sont pas rapprochés ; un ancien
+  abonné qui supprime puis recrée son compte peut ouvrir un essai (l'empreinte ne concerne que les essais).
+- Si un abonnement avec essai Apple démarre pendant l'essai HOMI, l'octroi `grant.trial` (0) ouvre une nouvelle période
+  et le reste des crédits de l'essai HOMI expire (règle « pas de report » du grand livre).
+- `credits_status().subscribed` vaut vrai pendant l'essai (le payeur existe) : l'application doit s'appuyer sur
+  `my_access().trial_until` / `tier` pour distinguer essai et abonnement.
+
+**Retour arrière** : en fin de migration. Aucune fonction Edge modifiée (`revenuecat-webhook` inchangé : il n'écrit
+que `subscriptions` ; l'essai n'y touche pas).
