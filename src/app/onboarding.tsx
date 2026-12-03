@@ -33,7 +33,7 @@ import type { ConsentPurpose } from '@/lib/types';
 import { ChildForm, createChild, createPregnancy, emptyChild, emptyPregnancy, PregnancyForm, validateChild, validatePregnancy, type ChildDraft } from '@/features/profiles';
 import { LEGAL_VERSIONS } from '@/lib/authFlow';
 import { introJourneyAnswersMany, loadIntroProfiles } from '@/features/intro/model';
-import { loadProgress, saveProgress } from '@/features/firstWin/model';
+import { loadProgress, markPayChosen, saveProgress } from '@/features/firstWin/model';
 import { clearDraftLocally, loadDraftLocally, restoreDraft, saveDraftLocally, type BottleFeeding, type OnboardingDraft, type OnboardingStep } from '@/lib/onboardingDraft';
 import { interestsFor, journeysFor, personalize, situationsFromJourneys, type Situation } from '@/lib/onboarding/personalize';
 import { asksChildren, asksFamily, asksFeeding, asksPregnancy, legacyAnswers, previewFacts } from '@/lib/onboarding/v3';
@@ -208,6 +208,7 @@ export default function Onboarding() {
   const [payIntent, setPayIntent] = useState(false);
   useEffect(() => { void loadProgress().then((fw) => setPayIntent(fw?.intent === 'pay')); }, []);
   function openPlans() {
+    markPayChosen();
     void saveProgress({ intent: null });
     if (tourAllowed) deferTourOffer();
     router.replace('/(tabs)');
