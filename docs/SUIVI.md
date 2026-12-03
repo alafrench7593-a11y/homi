@@ -155,3 +155,4 @@ Règles : AGENTS.md. Détail : `docs/AUDIT_LANCEMENT_2026-11-23.md`, tutos : `do
 - 03/12/2026 — OTA iOS 1.0.1 (build 18, runtime e17cd029, groupe 133a5374…) : fin de démo « Tester gratuitement sans carte » / « Payer maintenant », depuis hotfix/b18-trial. Tests 259/259.
 - 03/12/2026 — Filet de sécurité de l'essai : compte onboardé sans essai ni abonnement → 3 jours à l'ouverture suivante (jamais dans l'ouverture où « Payer » a été choisi). Tests 290/290.
 - 03/12/2026 — OTA iOS build 18 (runtime e17cd029, groupe e164f2d3…) : filet de sécurité de l'essai.
+- 03/12/2026 — Visuel Instagram « 3 jours gratuits, sans carte » (1080×1350, vraie capture de l'app en démo) : docs/marketing/homi-3-jours-gratuits.png.
