@@ -155,6 +155,10 @@ export async function saveProgress(p: Partial<FirstWinProgress>, now = Date.now(
   try { await AsyncStorage.setItem(PROGRESS_KEY, JSON.stringify(next)); } catch { /* meilleur effort */ }
   return next;
 }
+/** « Payer maintenant » choisi pendant CETTE ouverture de l'app : le filet de sécurité de l'essai attend la prochaine. */
+let payChosenThisLaunch = false;
+export function markPayChosen() { payChosenThisLaunch = true; }
+export function payChosenNow() { return payChosenThisLaunch; }
 export async function clearProgress(): Promise<void> {
   try { await AsyncStorage.removeItem(PROGRESS_KEY); } catch { /* rien */ }
 }
