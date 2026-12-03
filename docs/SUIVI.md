@@ -152,3 +152,4 @@ Règles : AGENTS.md. Détail : `docs/AUDIT_LANCEMENT_2026-11-23.md`, tutos : `do
 - 29/11/2026 : build iOS 18 (1.0.1) terminé et envoyé ; la propriétaire a soumis la 1.0.1 à l'examen Apple avec les achats intégrés (6 éléments annoncés par Apple, liste à vérifier).
 - 01/12/2026 : site multilingue — 7 pages clés en anglais, allemand, espagnol et italien (28 pages), catalogue des 121 outils traduit depuis les dictionnaires de l'app, hreflang et sélecteur de langue ; mise en production sur ordre de la propriétaire.
 - 03/12/2026 — Choix essai / abonnement après la démo (intent mémorisé, relu par l'onboarding ; défaut de relecture corrigé). Tests 259/259 + test dédié. Pas encore en OTA.
+- 03/12/2026 — OTA iOS 1.0.1 (build 18, runtime e17cd029, groupe 133a5374…) : fin de démo « Tester gratuitement sans carte » / « Payer maintenant », depuis hotfix/b18-trial. Tests 259/259.
