@@ -30,7 +30,7 @@ import { t as tr, type TKey } from '@/i18n';
 import { DEMOS } from './demos';
 import { AuraBubble } from './kit';
 import {
-  DEMO_OF, FLOW_STEPS, loadProgress, needsForMany, saveProgress, STAGE_PROFILE, STAGES, stepFor, toggleStage, TOOL_ROUTE, USE_CTA,
+  DEMO_OF, FLOW_STEPS, loadProgress, needsForMany, saveProgress, STAGE_PROFILE, STAGES, stepFor, toggleStage, TOOL_ROUTE,
   type DemoResult, type FirstWinProgress, type FlowStep, type LifeStage, type NeedId,
 } from './model';
 
@@ -165,8 +165,10 @@ export function FirstWinFlow({ initialStep, source = 'first_open' }: { initialSt
       <View style={{ gap: spacing.xxs }}>
         {/* Essai HOMI (01/12/2026) : plus d'achat avant compte. Le bouton mène à l'inscription, puis à l'onboarding qui
             ouvre les 3 jours offerts ; l'outil essayé s'ouvre ensuite (openAfter). */}
-        <Button label={tr(USE_CTA[need])} size="lg" full icon="arrow-right" onPress={() => void toAccount()} testID="fw-see-offers" />
+        {/* Choix (03/12/2026) : essai de 3 jours sans paywall, ou abonnement direct. Les deux passent par un compte rapide. */}
+        <Button label={tr('fw.choice.trial')} size="lg" full icon="arrow-right" onPress={() => void toAccount('trial')} testID="fw-see-offers" />
         {!session ? <Text variant="caption" muted center testID="fw-trial-note">{tr('apptrial.fw.note')}</Text> : null}
+        <Button label={tr('fw.choice.pay')} variant="secondary" size="lg" full onPress={() => void toAccount('pay')} testID="fw-pay-now" />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.sm }}>
           <Button label={tr('fw.result.replay')} variant="ghost" size="sm" onPress={() => void update({ demoDone: false, result: null })} testID="fw-replay" />
           {/* Famille d'exemple (décision de la propriétaire) : lien secondaire, sans compte */}
@@ -176,10 +178,10 @@ export function FirstWinFlow({ initialStep, source = 'first_open' }: { initialSt
     </Reveal>
   ) : null;
 
-  async function toAccount() {
+  async function toAccount(intent: 'trial' | 'pay') {
     const demo = need ? DEMO_OF[need] : null;
-    await saveProgress({ awaitingAccount: false, openAfter: demo ? TOOL_ROUTE[demo] : null });
-    void track('account_required', { stage, need, source: 'trial' });
+    await saveProgress({ awaitingAccount: false, openAfter: demo ? TOOL_ROUTE[demo] : null, intent });
+    void track('account_required', { stage, need, source: intent === 'pay' ? 'pay' : 'trial' });
     // Compte déjà connecté (sans accès) : l'écran de lancement décide (onboarding → essai, ou accueil)
     if (session) router.replace('/');
     else router.push('/auth/sign-up');

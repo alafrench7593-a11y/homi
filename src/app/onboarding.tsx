@@ -204,6 +204,16 @@ export default function Onboarding() {
     exit();
   };
 
+  // Choix fait après la démo (03/12/2026) : « S'abonner maintenant » → paywall à la place de l'écran d'essai
+  const [payIntent, setPayIntent] = useState(false);
+  useEffect(() => { void loadProgress().then((fw) => setPayIntent(fw?.intent === 'pay')); }, []);
+  function openPlans() {
+    void saveProgress({ intent: null });
+    if (tourAllowed) deferTourOffer();
+    router.replace('/(tabs)');
+    router.push({ pathname: '/premium', params: { from: 'onboarding' } } as never);
+  }
+
   /** « Commencer mes 3 jours gratuits » : le serveur ouvre l'essai (idempotent), puis la visite ou l'accueil. */
   async function beginTrial() {
     if (trialBusy) return;
@@ -365,7 +375,7 @@ export default function Onboarding() {
   ) : phase === 'reveal' ? (
     revealDone ? (
       <View style={{ gap: spacing.xs }}>
-        <Button label={tr('common.continue')} size="lg" full testID="onb-reveal-next" onPress={() => (premium ? afterPremium() : setPhase('premium'))} />
+        <Button label={tr('common.continue')} size="lg" full testID="onb-reveal-next" onPress={() => (premium ? afterPremium() : payIntent ? openPlans() : setPhase('premium'))} />
         <Button label={tr('o2.reveal.startWith', { action: tr(`o2.first.${plan.first.key}` as TKey) })} variant="ghost" full testID="onb-first-action" onPress={() => exit(plan.first.route)} />
       </View>
     ) : error ? (

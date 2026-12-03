@@ -111,6 +111,8 @@ export interface FirstWinProgress {
   awaitingAccount: boolean;
   /** Après l'achat : outil à ouvrir quand l'onboarding du foyer sera terminé */
   openAfter: string | null;
+  /** Choix après la démo (03/12/2026) : « trial » = 3 jours gratuits sans paywall ; « pay » = paywall dès le compte créé */
+  intent?: 'trial' | 'pay' | null;
   savedAt: number;
 }
 
@@ -119,7 +121,7 @@ export const PROGRESS_KEY = 'homi.pending-firstwin.v1';
 export const PROGRESS_TTL_MS = 7 * 86_400_000;
 
 export const emptyProgress = (now = Date.now()): FirstWinProgress => ({
-  v: 1, stage: null, stages: [], need: null, demoDone: false, result: null, plan: null, awaitingAccount: false, openAfter: null, savedAt: now,
+  v: 1, stage: null, stages: [], need: null, demoDone: false, result: null, plan: null, awaitingAccount: false, openAfter: null, intent: null, savedAt: now,
 });
 
 /** Relecture tolérante : toute donnée illisible, d'une autre version ou expirée est ignorée. */
@@ -138,6 +140,7 @@ export function parseProgress(raw: string | null, now = Date.now()): FirstWinPro
       plan: v.plan && (v.plan.tier === 'premium' || v.plan.tier === 'family') && ['monthly', 'six_months', 'annual'].includes(v.plan.period) ? v.plan : null,
       awaitingAccount: v.awaitingAccount === true,
       openAfter: typeof v.openAfter === 'string' && v.openAfter.startsWith('/') ? v.openAfter : null,
+      intent: v.intent === 'trial' || v.intent === 'pay' ? v.intent : null,
     };
   } catch {
     return null;
