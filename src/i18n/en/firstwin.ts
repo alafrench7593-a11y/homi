@@ -5,6 +5,8 @@ export const firstwin: Messages<typeof fr> = {
   'fw.back': 'Back',
   'fw.progress': 'Step {step} of {total}',
   'fw.haveAccount': 'I already have an account',
+  'fw.choice.trial': 'Try 3 days free',
+  'fw.choice.pay': 'Subscribe now',
   'fw.example': 'Example',
   'fw.exampleA11y': 'Example data, nothing is saved',
   'fw.aura': 'Aura',
